@@ -127,7 +127,7 @@ npm run deploy
 4. **Test Everything**: Check all interactions work smoothly
 5. **Get Feedback**: Share with 2-3 people before public launch
 6. **SEO Optimize**: Update meta tags in `index.html`
-7. **Analytics**: Add Google Analytics or similar
+7. **Analytics**: Check the [privacy notice](public/privacy.html) and [verify opt-in homepage and article traffic in GA4](SEO_GUIDE.md#google-analytics-4) after deployment
 8. **Share**: Post on LinkedIn, Twitter, Reddit
 
 ## 🆘 Common Issues

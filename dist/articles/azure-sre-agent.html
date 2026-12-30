@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn how we used Azure SRE Agent to automate incident investigations, help support engineers and share troubleshooting expertise across services.">
+<meta name="robots" content="max-image-preview:large">
+<title>Azure SRE Agent: Automating Incident Investigation | Mayank Aggarwal</title>
+<link rel="stylesheet" href="/privacy.css">
+<script defer src="/analytics.js"></script>
+<meta name="author" content="Mayank Aggarwal">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://mayankagg9722.github.io/articles/azure-sre-agent.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mayank Aggarwal Portfolio">
+<meta property="article:author" content="https://mayankagg9722.github.io/">
+<meta property="article:section" content="Site Reliability Engineering">
+<meta property="article:published_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-30">
+<meta property="og:url" content="https://mayankagg9722.github.io/articles/azure-sre-agent.html">
+<meta property="og:title" content="From On-Demand Debugging to Agentic Operations with Azure SRE Agent">
+<meta property="og:description" content="Three backups report the same timeout. Which one needs attention first? See how we use Azure SRE Agent to investigate incidents and test its recommendations.">
+<meta property="og:image" content="https://mayankagg9722.github.io/articles/azure-sre-agent.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Signal towers across a mountain valley, with the article title and author Mayank Aggarwal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From On-Demand Debugging to Agentic Operations with Azure SRE Agent">
+<meta name="twitter:description" content="Three backups report the same timeout. Which one needs attention first? See how we use Azure SRE Agent to investigate incidents and test its recommendations.">
+<meta name="twitter:image" content="https://mayankagg9722.github.io/articles/azure-sre-agent.png">
+<meta name="twitter:image:alt" content="Signal towers across a mountain valley, with the article title and author Mayank Aggarwal">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": "https://mayankagg9722.github.io/articles/azure-sre-agent.html",
+  "headline": "From On-Demand Debugging to Agentic Operations with Azure SRE Agent",
+  "description": "Learn how we used Azure SRE Agent to automate incident investigations, help support engineers and share troubleshooting expertise across services.",
+  "image": "https://mayankagg9722.github.io/articles/azure-sre-agent.png",
+  "datePublished": "2026-12-30",
+  "dateModified": "2026-12-30",
+  "inLanguage": "en",
+  "articleSection": "Site Reliability Engineering",
+  "keywords": ["Azure SRE Agent", "Incident investigation", "AI agent evaluation", "GitHub Copilot SDK", "Model Context Protocol"],
+  "timeRequired": "PT22M",
+  "author": {
+    "@type": "Person",
+    "name": "Mayank Aggarwal",
+    "jobTitle": "Senior Software Engineer",
+    "worksFor": { "@type": "Organization", "name": "Microsoft" },
+    "url": "https://mayankagg9722.github.io/",
+    "sameAs": ["https://github.com/mayankagg9722", "https://www.linkedin.com/in/mayankagg9722"]
+  }
+}
+</script>
+<style>
+:root{--ink:#102f35;--muted:#496467;--teal:#006c63;--paper:#faf9f5;--rule:#ccd8d3;--mint:#e0f1e9;--sans:"Segoe UI",system-ui,sans-serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+article [id]{scroll-margin-top:84px}
+body,h1,h2,h3,p,figure,blockquote{margin:0}
+body{font:16px/1.55 var(--sans)}
+a{color:var(--teal);text-underline-offset:4px}
+button,a{touch-action:manipulation}
+button{font:600 14px var(--sans);padding:10px 15px;border:1px solid #b6cac3;border-radius:8px;background:transparent;color:var(--teal);cursor:pointer}
+button:hover{background:var(--mint)}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#064940}
+:focus-visible{outline:3px solid #d67732;outline-offset:4px}
+.wrap{width:min(1160px,92%);margin:auto}
+.line,.tools,.brand,.actions,.caption,.byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,.tools,.caption{justify-content:space-between}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+header .line{min-height:64px}
+#reading-progress{position:absolute;left:0;bottom:-2px;width:100%;height:3px;transform-origin:left;background:var(--teal);transform:scaleX(0)}
+.brand{font-weight:700;letter-spacing:-.02em}
+nav{display:flex;gap:25px;align-items:center}
+nav a{color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
+nav a:hover,aside a:hover{text-decoration:underline}
+.eyebrow,.index,.caption b{font:700 12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
+.hero{position:relative;margin-top:28px;border-radius:20px;overflow:hidden;background:#092e36}
+figure svg{display:block;width:100%;height:auto}
+.intro{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
+.byline{font-size:15px;gap:6px 15px;color:var(--muted)}
+.byline strong{color:var(--ink)}
+.actions{gap:8px}
+.intro .actions a{padding:10px 14px;border-radius:8px;text-decoration:none;font:600 14px var(--sans);display:inline-flex;align-items:center}
+.actions a,.actions button{min-height:44px}
+#copy-status:not(:empty){display:block;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+#copy-status span{user-select:all}
+.layout{display:grid;grid-template-columns:clamp(218px,21vw,246px) minmax(0,740px);gap:32px;margin-top:42px;align-items:start}
+aside{position:sticky;top:96px;max-height:calc(100vh - 112px - var(--analytics-notice-height,0px));overflow:auto;font-size:14px}
+aside nav{display:block}
+aside a{display:block;padding:6px 8px 6px 12px;border-left:2px solid var(--rule);color:var(--muted);font-weight:400}
+aside details a{margin-left:10px}
+aside summary,aside .last-topic{display:flex;align-items:baseline;gap:8px;list-style:none;border:0;padding:10px 4px;font-weight:700;color:var(--ink);cursor:pointer}
+aside summary::-webkit-details-marker{display:none}
+aside summary::after,#contents-toggle::after{content:"+";margin-left:auto;color:var(--teal)}
+aside details[open] summary::after,#contents-toggle[aria-expanded="true"]::after{content:"−"}
+aside details[open] summary,aside summary:hover{color:var(--teal)}
+aside .number{font:600 12px var(--mono);color:var(--teal)}
+#contents-toggle{display:none}
+aside .eyebrow{margin-bottom:9px;display:block}
+aside a[aria-current]{color:var(--teal);border-color:var(--teal);font-weight:700;background:var(--mint)}
+aside :focus-visible{outline-offset:-3px}
+.story{font:20px/1.68 Georgia,"Times New Roman",serif;color:#233b3e;min-width:0}
+p{margin-bottom:1.05em}
+h1,h2,h3{font-family:var(--sans);color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(33px,5vw,58px);letter-spacing:-.045em;line-height:1.1}
+.hidden-title{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+h2{font-size:clamp(29px,3.2vw,38px);letter-spacing:-.035em;line-height:1.13;margin:8px 0 22px}
+h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:30px 0 12px}
+.lead{font-size:1.24em;line-height:1.5;color:var(--ink)}
+.story>section+section{margin-top:62px}
+.story section section{margin-top:38px}
+.story section section>h3{font-size:clamp(24px,3vw,29px);margin-bottom:16px}
+.story h4{font:700 21px/1.3 var(--sans);letter-spacing:-.02em;margin:28px 0 12px}
+.story .note h4,.story .kit h4{margin-top:0}
+#scale{container-type:inline-size;overflow:hidden;border:1px solid var(--rule);border-radius:18px;background:white;font:15px/1.45 var(--sans);break-inside:avoid}
+#scale>div{padding:20px 24px}
+#scale h3,#scale h4{margin:0}
+#scale h3{color:white;font-size:clamp(24px,3vw,29px)}
+#scale .period{display:block;margin:4px 0 0;color:var(--muted);font-size:14px}
+.scale-overview{background:var(--ink);color:#f5fcfa}
+#scale .scale-overview .period{color:#badfd5}
+.metrics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:16px 0 0}
+.metrics div{display:flex;flex-direction:column;gap:5px;padding-right:18px}
+.metrics div+div{border-left:1px solid var(--rule);padding-left:20px}
+.metrics div:last-child{padding-right:0}
+.metrics dd{order:-1;margin:0;font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--teal)}
+.scale-overview .metrics div+div{border-color:#41666a}
+.scale-overview dd{color:#9ce3c6}
+.scale-support{background:var(--mint)}
+.scale-support .caption{margin:16px 0 0;padding-top:12px;border-top:1px solid #b4d4c7}
+@container (max-width:560px){
+ #scale>div{padding:18px 16px}
+ .metrics{grid-auto-flow:row;gap:12px}
+ .metrics div,.metrics div+div{display:grid;grid-template-columns:6rem 1fr;align-items:center;gap:10px;padding:0;border:0}
+ .metrics dd{font-size:25px}
+ .metrics dt{font-size:14px}
+}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 34px}
+.feature-grid a{display:grid;grid-template-columns:1fr auto;gap:10px;padding:20px;border:1px solid var(--rule);border-radius:14px;background:#fff;color:var(--ink);font:16px/1.45 var(--sans);text-decoration:none}
+.feature-grid a:hover,.feature-grid a:focus-visible{border-color:var(--teal);background:#edf7f1}
+.feature-grid svg{width:29px;height:29px;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.feature-grid a::after{content:"↓";grid-area:1/2;color:var(--teal);font-size:20px}
+.feature-grid strong,.feature-grid span{grid-column:1/-1}
+.feature-grid strong{font-size:19px;line-height:1.2}
+.feature-grid span{color:var(--muted)}
+.index{display:flex;align-items:center;gap:14px}
+.index:after{content:"";flex:1;height:1px;background:var(--rule)}
+.story figure{margin:33px 0}
+.art{overflow:hidden;border-radius:14px;border:1px solid var(--rule)}
+.expand{position:relative;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;outline-offset:-4px}
+.hero .expand{position:absolute;right:6px;bottom:6px}
+.caption .expand{align-self:center;flex-shrink:0}
+.expand::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid #ffffff70;background:#072831cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5'/%3E%3C/svg%3E") center/18px no-repeat}
+.expand:hover::after,.expand:focus-visible::after{background-color:var(--teal);border-color:white}
+figure:has(.expand) :is(svg,.compact){cursor:zoom-in}
+.compact{display:none}
+@media screen{
+ .story figure{container-type:inline-size}
+ @container (max-width:639px){
+  .art:has(+.compact){display:none}
+  .compact{display:grid;gap:10px;border-radius:14px;padding:16px;background:#0b3038;color:#f5fcfa;font:16px/1.45 var(--sans)}
+  .compact div{padding:12px;border-radius:9px;background:#17464c}
+  .compact b{display:block;color:#9ce3c6}
+  .compact strong{color:#ffcf91}
+  .compact .highlight{background:var(--mint);color:var(--ink)}
+  .compact .highlight b{color:var(--teal)}
+  .compact.flow{gap:26px}
+  .compact.flow div{position:relative}
+  .compact.flow div+div::before{content:"↓";position:absolute;inset:-26px 0 auto;line-height:26px;text-align:center;color:#ffcf91}
+  .compact table{border-spacing:4px;text-align:center;table-layout:fixed;width:100%}
+  .compact th{font-size:14px;font-weight:600}
+  .compact td{background:#17464c;border-radius:6px;padding:7px 0}
+  .compact td.peak{color:var(--ink);background:#ffcf91;font-weight:700}
+ }
+}
+html:has(#viewer[open]){overflow:hidden}
+#viewer{border:0;border-radius:14px;padding:0;width:min(1180px,96vw);max-width:96vw;max-height:96dvh;color:var(--ink);background:var(--paper)}
+#viewer::backdrop{background:#041b21db}
+#viewer form{display:flex;align-items:center;gap:8px;padding:10px}
+#viewer strong{margin-right:auto}
+#viewer button{min-height:44px}
+.diagram-pane{overflow:auto;max-height:calc(96dvh - 68px);overscroll-behavior:contain;outline-offset:-4px}
+.diagram-pane img{display:block;width:100%;min-width:760px;cursor:zoom-out}
+.diagram-pane.fit img{min-width:0;max-height:calc(96dvh - 68px);object-fit:contain;cursor:zoom-in}
+.caption{margin-top:10px;align-items:baseline;font:14px/1.5 var(--sans);color:var(--muted);gap:4px 18px}
+.caption span{flex:1;min-width:200px}
+.caption b{margin-right:7px}
+blockquote{padding:6px 0 6px 24px;border-left:4px solid #128779;margin:28px 0;font-size:1.13em;line-height:1.48;color:var(--ink)}
+blockquote p:last-child,.note p:last-child,.kit p:last-child{margin-bottom:0}
+.note,.kit{padding:24px 28px;border-radius:12px;margin:28px 0;background:#e6f2ed;font:17px/1.6 var(--sans)}
+.note h3,.kit h3{margin-top:0}
+.note .eyebrow{margin-bottom:10px;display:block}
+.kit{border:1px solid var(--rule);background:white}
+.kit .tools{margin-bottom:14px}
+.kit dl{margin:0}
+.kit dt{font-weight:700;color:var(--teal);margin-top:14px}
+.kit dd{margin:0}
+.workflow{width:100%;table-layout:fixed;border-spacing:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;font:16px/1.45 var(--sans);margin:18px 0 28px}
+.workflow th,.workflow td{padding:12px 16px;text-align:left;vertical-align:top}
+.workflow th{background:var(--ink);color:white}
+.workflow th+th{background:var(--teal)}
+.workflow td{border-top:1px solid var(--rule)}
+.workflow td+td{background:#edf7f1;border-left:1px solid var(--rule)}
+.workflow tfoot td{text-align:center;font-weight:700;background:var(--mint)}
+.rows dl>div{display:grid;grid-template-columns:minmax(100px,26%) 1fr;gap:12px;padding:11px 0}
+.rows dl>div+div{border-top:1px solid var(--rule)}
+.rows dt{margin:0}
+.rows dl>div:last-child{padding-bottom:0}
+.rows .eyebrow{display:block;margin-bottom:8px}
+.rows p{margin-bottom:8px}
+.brief{border-top:5px solid var(--teal)}
+.verdict{display:block;width:fit-content;color:var(--teal);background:var(--mint);font:700 14px/1.5 var(--sans);border-radius:5px;padding:1px 6px;margin-top:4px}
+.miss{color:#942f1e;background:#fce5dc}
+.scorecard dd strong{display:block;color:var(--ink)}
+.scorecard dl{margin-bottom:16px}
+.scorecard p:last-child{margin:0}
+#faq details{border-top:1px solid var(--rule);font:16px/1.55 var(--sans)}
+#faq summary{padding:14px 0;cursor:pointer;font-weight:600;color:var(--teal)}
+#faq details[open] summary{color:var(--ink)}
+#author{font:16px/1.55 var(--sans)}
+#author .eyebrow{margin-bottom:8px}
+#author p{margin-bottom:12px}
+#author .actions{gap:18px}
+#author a{display:inline-flex;align-items:center;font-weight:600}
+ul,ol{margin:0 0 24px;padding-left:1.35em}
+li{padding-left:5px;margin-bottom:12px}
+li::marker{font:bold 16px var(--sans);color:var(--teal)}
+.fine{border-top:1px solid var(--rule);padding-top:20px;margin-top:36px;color:var(--muted);font:15px/1.6 var(--sans)}
+#share{max-width:800px;margin:80px auto 55px;border-top:4px solid var(--teal);padding:28px 0}
+#share h2{margin:0}
+#post{font:18px/1.55 var(--sans);margin:27px 0}
+footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);font-size:14px}
+#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:white;padding:12px 18px;border-radius:8px;max-width:92%;width:max-content;font:15px var(--sans)}
+@media(max-width:767px){
+ .story [id]{scroll-margin-top:124px}
+ .layout{display:block;margin-top:30px}
+ aside{position:static;max-height:none;margin-bottom:24px;overflow:visible}
+ body:has(aside.enhanced) .hero{margin-top:64px}
+ body:has(#contents-toggle[aria-expanded="true"]) #analytics-notice{visibility:hidden}
+ aside.enhanced{position:fixed;top:65px;left:0;right:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--rule)}
+ aside.enhanced .eyebrow{display:none}
+ .enhanced #contents-toggle{display:flex;width:100%;align-items:center;gap:10px;border:0;padding:12px 4.5%;font-size:15px}
+ #contents-toggle[aria-expanded="false"]+nav{display:none}
+ .enhanced nav{position:absolute;top:100%;width:100%;padding:8px 14px 16px;background:var(--paper);max-height:calc(100dvh - 136px);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 18px #102f3520;border:1px solid var(--rule);border-radius:0 0 12px 12px}
+ aside a{padding:10px 12px}
+}
+@media(max-width:690px){
+ aside.enhanced{top:55px}
+ .wrap{width:91%}header .line{min-height:54px;gap:4px}.brand{font-size:14px;gap:6px}.brand svg{width:24px}nav{gap:12px}nav a{font-size:13px}
+ .hero{margin-top:16px;border-radius:12px}.hidden-title{position:static;clip-path:none;width:auto;height:auto;overflow:visible;margin:22px 0 0}
+ .hero svg{width:185%;margin-left:-85%}.hero .coverText{display:none}
+ .intro{padding:14px 0 19px}.byline{display:block;font-size:14px}.byline strong,.byline span{display:block}
+ button{font-size:13px;padding:9px 10px}.story{font-size:18px;line-height:1.58}.lead{font-size:1.13em}.layout{margin-top:26px}.story>section+section{margin-top:42px}
+ .kit,.note{padding:18px;font-size:16px}blockquote{padding-left:17px}.caption{font-size:13px}.story figure{margin:24px 0}#post{font-size:16px}
+}
+@media(max-width:600px){
+ .workflow th,.workflow td{padding:10px;font-size:15px}
+ .rows dl>div{grid-template-columns:1fr;gap:2px}
+ .verdict{display:inline;margin-left:8px}
+ .feature-grid{grid-template-columns:1fr;gap:10px}
+ .feature-grid a{padding:15px;grid-template-columns:auto 1fr auto;align-items:center}
+ .feature-grid strong,.feature-grid span{grid-column:2}
+ .feature-grid a::after{grid-area:1/3}
+}
+@media(max-width:360px){.brand svg{display:none}header .line{padding:8px 0}nav{gap:9px}}
+@media print{
+ @page{margin:17mm}
+ body,html{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header,aside,button,footer,#notice,#viewer,.intro .actions,#copy-status,.editor{display:none!important}
+ .wrap,.layout{display:block;width:100%;max-width:none}.layout{margin-top:18px}
+ .hero{margin:0}.hero svg{width:100%;margin:0}.hero .coverText{display:inline}
+ .hidden-title{display:none}.intro{padding:12px 0}.story,#post,.kit,.note{font-size:12pt;line-height:1.48}
+ .story section{margin-top:26px}h2{font-size:20pt}h3{font-size:14pt}
+ h2,h3,h4,.index,dt{break-after:avoid}figure,.note,blockquote,li,.feature-grid a{break-inside:avoid}
+ .story figure{width:88%;margin:14pt auto}.caption,.fine{font-size:10pt}#share{break-before:page;margin:0;padding:0;border:0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap line">
+ <div class="brand"><svg width="36" height="26" viewBox="0 0 36 26" aria-hidden="true"><path d="M1 14H8L12 5L17 22L22 9L26 14H35" fill="none" stroke="#00776b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><circle cx="30" cy="5" r="3.5" fill="#df804b"></circle></svg>Mayank Aggarwal</div>
+ <nav aria-label="Portfolio"><a href="/#articles">← Articles</a></nav>
+</div><div id="reading-progress" aria-hidden="true"></div></header>
+<main class="wrap">
+<article id="article">
+<figure class="hero" aria-label="Article cover">
+<svg id="cover" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="coverDesc">
+ <title id="coverDesc">Signal towers on three mountain ridges exchange a pulse across the valley.</title>
+ <defs>
+  <linearGradient id="sky" x2="1" y2=".4"><stop stop-color="#072831"></stop><stop offset=".52" stop-color="#0b3540"></stop><stop offset="1" stop-color="#176360"></stop></linearGradient>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffda97"></stop><stop offset="1" stop-color="#f28753"></stop></linearGradient>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 0V6" stroke="#b0edd3" stroke-opacity=".24" stroke-width="1.5"></path></pattern>
+  <g id="tower" stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none"><path d="M-14 0L0 -84L14 0M-10 -25H10L-6 -49H6L-10 -25M-12 -5L10 -25M12 -5L-10 -25"></path><circle cy="-84" r="6" fill="#ffbd7c" stroke="none"></circle><circle cy="-84" r="16" stroke-opacity=".65"></circle><circle cy="-84" r="29" stroke-opacity=".38" stroke-width="2"></circle></g>
+ </defs>
+ <rect width="1200" height="630" fill="url(#sky)"></rect>
+ <g fill="#d1fbdd" opacity=".68"><circle cx="736" cy="140" r="2"></circle><circle cx="837" cy="62" r="1.8"></circle><circle cx="1038" cy="80" r="2"></circle><circle cx="1130" cy="171" r="2"></circle><circle cx="1167" cy="59" r="1.2"></circle><circle cx="785" cy="231" r="1.5"></circle><circle cx="895" cy="113" r="1.6"></circle><path d="M787 91l2 7 7 2-7 2-2 7-2-7-7-2 7-2zm326 17 2 7 7 2-7 2-2 7-2-7-7-2 7-2z"></path></g>
+ <g fill="none" stroke="#9ddbc6" opacity=".25"><circle cx="976" cy="232" r="140"></circle><circle cx="976" cy="232" r="158"></circle><circle cx="976" cy="232" r="181"></circle><circle cx="976" cy="232" r="210"></circle></g>
+ <circle cx="976" cy="232" r="120" fill="url(#sun)"></circle>
+ <path d="M647 442L759 314 804 339 898 247 935 283 993 226 1059 292 1126 243 1200 293V630H600Z" fill="#3c8e85"></path>
+ <path d="M804 339L898 247 884 292 866 288 839 327zm138-61 51-52-13 52-11-9-27 27zm117 14 67-49-30 50-9-9z" fill="#a5dac0"></path>
+ <path d="M516 529 672 409 719 421 824 344 869 354 919 320 985 359 1071 313 1200 384V630H515Z" fill="#246961"></path>
+ <path d="M576 539 824 344 803 453 1094 324 1200 384V630H576Z" fill="url(#hatch)"></path>
+ <path d="M547 603L733 456 842 491 977 398 1087 367 1154 316 1200 301V630H542Z" fill="#11474c"></path>
+ <path d="M0 543Q281 509 504 559L694 508 773 552 948 468 1024 482 1110 418 1200 398V630H0Z" fill="#0b303a"></path>
+ <path d="M0 588Q231 540 460 593T852 572L988 530 1104 553 1200 486V630H0Z" fill="#07242e"></path>
+ <g color="#d5f7db"><use href="#tower" transform="translate(733 457)"></use><use href="#tower" transform="translate(919 321) scale(.78)"></use><use href="#tower" transform="translate(1110 419) scale(1.2)"></use></g>
+ <path d="M733 373Q784 247 919 255Q1042 202 1110 318" stroke="#ffe1a9" stroke-width="2.5" stroke-dasharray="6 8" fill="none"></path>
+ <path d="M688 568H757L772 550 791 581 813 518 836 594 858 543 871 568H926L945 555 959 568H1144" stroke="#87e0bd" stroke-width="3" fill="none" stroke-linejoin="round"></path>
+ <g class="coverText" font-family="Segoe UI,Arial,sans-serif" fill="#fffaf1">
+  <text x="62" y="81" font-family="Consolas,monospace" font-weight="bold" font-size="19" letter-spacing="3" fill="#9fe3c2">2026</text>
+  <text font-weight="700" font-size="61" letter-spacing="-2"><tspan x="58" y="159">From On-Demand</tspan><tspan x="58" y="227">Debugging to</tspan><tspan x="58" y="295">Agentic Operations</tspan><tspan x="58" y="363">with Azure SRE Agent</tspan></text>
+  <text font-size="25" fill="#badfd5"><tspan x="62" y="423">How we built scalable AI workflows for support,</tspan><tspan x="62" y="456">incident investigation and service reliability</tspan></text>
+  <path d="M62 508H122" stroke="#ffb677" stroke-width="4"></path><text x="62" y="563" font-size="25" font-weight="600">Mayank Aggarwal</text>
+ </g>
+</svg>
+</figure>
+<h1 class="hidden-title" id="title">From On-Demand Debugging to Agentic Operations with Azure SRE Agent</h1>
+<div class="intro tools">
+ <div class="byline">
+  <strong><a href="#author" rel="author">Mayank Aggarwal</a></strong><span>Senior Software Engineer at Microsoft</span><span>Published <time datetime="2026-12-30">December 30, 2026</time> · 22 min read</span>
+ </div>
+ <div class="actions">
+  <button id="copy-link" type="button" hidden>Copy link</button>
+  <a id="linkedin-share" class="primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmayankagg9722.github.io%2Farticles%2Fazure-sre-agent.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+ </div>
+</div>
+<span id="copy-status" role="status"></span>
+<div class="layout">
+<aside>
+ <span class="eyebrow" id="topics">In this article</span>
+ <button id="contents-toggle" type="button" aria-controls="contents" aria-expanded="false">In this article</button>
+ <nav id="contents" aria-labelledby="topics">
+  <details name="chapters" open>
+   <summary><span class="number">01</span>Our Journey</summary>
+   <a href="#journey">From prompts to alerts</a>
+   <a href="#on-call">Before and after</a>
+   <a href="#scale">Our journey in numbers</a>
+   <a href="#backup-coverage">Catching a missed backup</a>
+  </details>
+  <details name="chapters">
+   <summary><span class="number">02</span>Architecture</summary>
+   <a href="#pattern">Shared investigation framework</a>
+   <a href="#other-services">Examples across services</a>
+   <a href="#knowledge">Dashboards to skills</a>
+   <a href="#runbooks">Executable runbooks</a>
+  </details>
+  <details name="chapters">
+   <summary><span class="number">03</span>Features &amp; Capabilities</summary>
+   <a href="#features">Feature overview</a>
+   <a href="#example">Incident investigation</a>
+   <a href="#support">Support in Teams</a>
+   <a href="#agent-to-agent">Agent collaboration</a>
+   <a href="#fleet">Fleet health and impact</a>
+   <a href="#test-triage">Automated test triage</a>
+   <a href="#msr">Monthly service reviews</a>
+  </details>
+  <details name="chapters">
+   <summary><span class="number">04</span>Building Trust</summary>
+   <a href="#trust">Reliability checks</a>
+   <a href="#check">A second opinion</a>
+   <a href="#feedback">Feedback loop</a>
+   <a href="#evaluation">Evaluation and replay</a>
+  </details>
+  <details name="chapters">
+   <summary><span class="number">05</span>Operating at Scale</summary>
+   <a href="#operations">AI workflows as code</a>
+   <a href="#monitoring">Monitoring the agent</a>
+   <a href="#governance">Human oversight</a>
+  </details>
+  <details name="chapters">
+   <summary><span class="number">06</span>Build Your Own</summary>
+   <a href="#practice">Azure SRE Agent tools</a>
+   <a href="#skill">Reusable skill template</a>
+   <a href="#getting-started">Getting started</a>
+   <a href="#faq">Azure SRE Agent FAQ</a>
+  </details>
+  <a class="last-topic" href="#reflections"><span class="number">07</span>Reflections &amp; What’s Next</a>
+ </nav>
+</aside>
+
+<div class="story" id="body">
+<section id="journey">
+<div class="index">01 / Our Journey</div>
+<h2>When the alert starts the investigation</h2>
+<p class="lead">At the beginning of 2026, our investigations started with an engineer asking, <em>“Why did this backup fail?”</em> By December, an alert could start the investigation before anyone asked.</p>
+<p>On the <a href="https://azure.microsoft.com/en-in/solutions/resiliency">Azure Resiliency team</a>, I led much of our work to automate the first pass of an investigation. We started with a <a href="https://docs.github.com/en/copilot/how-tos/copilot-sdk">GitHub Copilot–based CLI</a> and later added a browser interface. An engineer could supply an operation ID and trace a failure across services.</p>
+<p>We used the GitHub Copilot SDK to coordinate the diagnostic checks. A Model Context Protocol (MCP) server made the same tools available to other AI clients.</p>
+<p>But if a test failed overnight, why wait for an engineer to start those checks in the morning?</p>
+<p>With <a href="https://learn.microsoft.com/en-us/azure/sre-agent/overview">Azure SRE Agent</a>, we kept on-demand debugging and added incident triggers and scheduled investigations. Engineers could start their shift by reviewing evidence the agent had already gathered.</p>
+<p>Our team built the service-specific workflows, channel integrations, feedback loop and evaluations described here on top of that platform.</p>
+
+<h3 id="on-call">What changed for the engineer on call?</h3>
+<table class="workflow" aria-labelledby="on-call">
+ <thead><tr><th scope="col">Before · Manual investigation</th><th scope="col">After · With Azure SRE Agent</th></tr></thead>
+ <tbody>
+  <tr><td>You start investigating when you see the alert.</td><td>A matching alert starts the investigation.</td></tr>
+  <tr><td>You open dashboards and search logs.</td><td>The agent gathers records for the affected operation.</td></tr>
+  <tr><td>You find the runbook and follow its checks.</td><td>The agent follows the checks in the service’s skill.</td></tr>
+  <tr><td>You ask another team what it saw.</td><td>The agent can consult that team’s agent if available.</td></tr>
+  <tr><td>You piece together the timeline.</td><td>You review the agent’s timeline, evidence and open questions.</td></tr>
+ </tbody>
+ <tfoot><tr><td colspan="2">In both cases, the engineer decides what to do next.</td></tr></tfoot>
+</table>
+
+<section id="scale" aria-labelledby="scale-title">
+<div class="scale-overview">
+ <h3 id="scale-title">Our journey in numbers</h3>
+ <p class="period">Configuration as of late December 2026</p>
+ <dl class="metrics">
+  <div><dt>Teams configured for incident investigation</dt><dd>50+</dd></div>
+  <div><dt>Distinct skill names</dt><dd>150+</dd></div>
+  <div><dt>Active scheduled workflows</dt><dd>100+</dd></div>
+ </dl>
+</div>
+<div>
+ <h4>Azure SRE Agent usage</h4>
+ <p class="period">30 days in late 2026</p>
+ <dl class="metrics">
+  <div><dt>Estimated users across direct chat and Teams</dt><dd>180+</dd></div>
+  <div><dt>Conversation threads, including automated work</dt><dd>≈5,000</dd></div>
+ </dl>
+</div>
+<div class="scale-support">
+ <h4>Support in Teams</h4>
+ <dl class="metrics">
+  <div><dt>Distinct conversations with reply attempts<span class="period">One channel · Roughly three months</span></dt><dd>1,200+</dd></div>
+  <div><dt>Rated resolved or helpful<span class="period">157 of 158 rated conversations in the first few weeks of feedback collection</span></dt><dd>99.4%</dd></div>
+ </dl>
+ <p class="caption">Respondents marked 96 conversations as resolved and 61 as helpful with further troubleshooting. The percentage reflects rated conversations, not the resolution rate for all support cases.</p>
+</div>
+</section>
+
+<h3 id="backup-coverage">How a scheduled check catches a missed backup</h3>
+<p>Imagine your team’s shared folder has a daily backup scheduled for 2 a.m. One night, the backup never starts. You get no alert because your system only reports backups that start and then fail.</p>
+<p><strong>On demand:</strong> When you start work at 9 a.m., you ask Azure SRE Agent, “Did last night’s backup run?”</p>
+<p><strong>On a schedule:</strong> At 7 a.m. every day, the agent checks the backup history and the latest saved copy. By the time you start work, you could already have this message in Teams:</p>
+<blockquote>I found no record of today’s 2 a.m. backup. The newest copy of the shared folder is from yesterday. Check whether the backup schedule is still active.</blockquote>
+</section>
+
+<section id="pattern">
+<div class="index">02 / Architecture</div>
+<h2>Our Azure SRE Agent architecture: how an investigation fits together</h2>
+<p>We separated the work of gathering evidence from the judgment needed to interpret it. Shared tools query telemetry and reconstruct timelines. Service engineers write <strong>skills</strong>: instructions that tell the agent which records to trust, what to check next and where the evidence runs out.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="architecture" viewBox="0 0 760 624" role="img" aria-labelledby="architectureDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="architectureDesc">Questions, alerts and schedules feed shared investigation tools and service-specific skills. Evidence informs a conversation, test triage or a reliability review. Engineers decide on action.</title>
+ <rect width="760" height="624" fill="#0b3038"></rect>
+ <g font-family="Consolas,monospace" font-size="17" letter-spacing="2" fill="#9ce3c6"><text x="32" y="43">WHAT STARTS THE WORK</text><text x="32" y="397">OUTPUTS</text></g>
+ <g fill="#17464c" stroke="#42746e"><rect x="30" y="65" width="220" height="85" rx="12"></rect><rect x="270" y="65" width="220" height="85" rx="12"></rect><rect x="510" y="65" width="220" height="85" rx="12"></rect></g>
+ <g stroke="#a4e7cd" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M51 94h35v24H67l-10 8v-8h-6zM60 103h17m-17 7h9"></path>
+  <path d="M290 109h10l5-15 8 28 6-13h9"></path>
+  <circle cx="550" cy="107" r="17"></circle><path d="M550 96v12l9 4"></path>
+ </g>
+ <g font-size="23" fill="#fffaf2" font-weight="600"><text x="99" y="115">Question</text><text x="344" y="115">Incident</text><text x="579" y="115">Schedule</text></g>
+ <g fill="none" stroke="#92ccb7" stroke-width="2.5"><path d="M140 150v22h480v-22M380 150v48m-8-9 8 9 8-9"></path><path d="M380 367v76m-8-9 8 9 8-9M140 443v-35h480v35m-8-9 8 9 8-9M132 434l8 9 8-9"></path></g>
+ <rect x="30" y="205" width="700" height="162" rx="16" fill="#e5f3e9"></rect>
+ <g text-anchor="middle" fill="#0d373b"><text x="380" y="246" font-size="27" font-weight="700">Shared investigation workflow</text>
+ <path d="M59 265H701M380 281V346" stroke="#a5c5b6" stroke-width="2"></path>
+ <g font-size="22" font-weight="700"><text x="205" y="307">Common tools</text><text x="555" y="307">Service skills</text></g>
+ <g font-size="20"><text x="205" y="337">Trace, count, reconcile</text><text x="555" y="337">Interpret, check, qualify</text></g></g>
+ <g fill="#17464c" stroke="#42746e"><rect x="30" y="452" width="220" height="80" rx="12"></rect><rect x="270" y="452" width="220" height="80" rx="12"></rect><rect x="510" y="452" width="220" height="80" rx="12"></rect></g>
+ <g text-anchor="middle" fill="#f8fbf4" font-size="22"><text x="140" y="486">Thread or</text><text x="140" y="512">incident reply</text><text x="380" y="486">Failed-test</text><text x="380" y="512">analysis</text><text x="620" y="486">Reliability</text><text x="620" y="512">report</text></g>
+ <path d="M30 558H730" stroke="#41716b"></path><text x="380" y="598" font-weight="600" font-size="23" fill="#ffcf91" text-anchor="middle">Engineers review the evidence and decide what to do.</text>
+</svg></div>
+<div class="compact flow">
+ <div><b>What starts the work</b>A question, an incident or a schedule</div>
+ <div><b>Shared investigation</b>Tools build the timeline. Service skills guide the next check.</div>
+ <div><b>What the engineer reviews</b>An incident reply, test analysis or reliability report</div>
+</div>
+<figcaption class="caption"><span><b>Fig. 1</b> A conceptual model. The entry point and the output change; the service knowledge is shared.</span></figcaption>
+</figure>
+<h3>Which parts actually need an agent?</h3>
+<p>I’d use ordinary code to group retries under the same backup job, read its status and look up the latest recovery point. If the lookup fails, the tool should say “unknown.” An empty list would suggest the check succeeded and found no backups.</p>
+<p>The agent uses the skill to decide which lead to follow. If a server is backed up nightly and its last successful backup was two nights ago, the agent should check last night’s job, even if nobody mentioned it.</p>
+<h3>Across services: share the mechanics, keep the expertise local</h3>
+<p>One service might keep the same request ID throughout an operation. Another might issue a new ID when work moves to a background process. Both investigations need a timeline. Only the second needs an extra lookup.</p>
+<p>We kept “build a timeline” in the shared workflow and put “how to find the next ID” in the service skill. The engineers who know each service best can update its skills as the service evolves.</p>
+<div class="kit rows" id="other-services">
+ <span class="eyebrow">Illustrative use cases</span>
+ <h4>How the same approach could work across services</h4>
+ <dl>
+  <div><dt>Cloud storage</dt><dd>Why do large uploads fail while small files still upload?</dd></div>
+  <div><dt>E-commerce</dt><dd>Did the payment go through before checkout timed out?</dd></div>
+  <div><dt>Kubernetes</dt><dd>Why do the containers keep restarting after the latest release?</dd></div>
+  <div><dt>Databases</dt><dd>Is one slow query holding up other requests?</dd></div>
+  <div><dt>Backup</dt><dd>Which servers still need a backup after the automatic retries?</dd></div>
+ </dl>
+</div>
+<h3>How we divide the work</h3>
+<p>For a batch of failures, the workflow groups errors by service so specialist agents can investigate distinct errors in parallel. For a recurring incident, an earlier diagnosis can give us a hypothesis to test. A matching error message alone isn’t enough to establish the same cause.</p>
+
+<section id="knowledge">
+<h3>Turn dashboard queries into debugging skills</h3>
+<p>Watch an experienced engineer use a dashboard. They change the time range, open a second chart and follow one operation into the logs. The dashboard contains the queries. The engineer knows why the second chart matters.</p>
+<p>Our tooling extracts queries, parameters and data sources from an Azure Data Explorer dashboard export and uses the page structure to draft a debugging skill. The service team can then review the queries and explain how to interpret the results.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="knowledge-paths" viewBox="0 0 760 450" role="img" aria-labelledby="knowledgeDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="knowledgeDesc">Dashboard queries become a debugging skill. Runbook decisions become a workflow. Engineers verify both against known cases before reuse.</title>
+ <rect width="760" height="450" fill="#0b3038"/>
+ <g fill="#17464c" stroke="#568b84"><rect x="25" y="27" width="340" height="107" rx="12"/><rect x="395" y="27" width="340" height="107" rx="12"/></g>
+ <g text-anchor="middle" font-size="26" font-weight="700" fill="#fffaf2"><text x="195" y="70">Dashboard</text><text x="565" y="70">Runbook</text></g>
+ <g text-anchor="middle" font-size="21" fill="#c7e8da"><text x="195" y="106">Queries and filters</text><text x="565" y="106">Checks and decisions</text></g>
+ <g fill="none" stroke="#9ce3c6" stroke-width="3" stroke-linejoin="round"><path d="M195 134v48m-10-10 10 10 10-10M565 134v48m-10-10 10 10 10-10"/><path d="M195 304v23h370v-23M380 327v26m-10-10 10 10 10-10"/></g>
+ <g fill="#e5f3e9"><rect x="25" y="193" width="340" height="111" rx="12"/><rect x="395" y="193" width="340" height="111" rx="12"/></g>
+ <g text-anchor="middle" fill="#12343a"><g font-size="25" font-weight="700"><text x="195" y="235">Debugging skill</text><text x="565" y="235">Executable workflow</text></g>
+ <g font-size="21"><text x="195" y="273">Find the right records</text><text x="565" y="273">Choose the next check</text></g></g>
+ <text x="380" y="401" text-anchor="middle" font-size="24" font-weight="600" fill="#ffcf91">Verify both against a case the team understands.</text>
+</svg></div>
+<div class="compact">
+ <div><b>Dashboard → Debugging skill</b>Queries and filters find the records.</div>
+ <div><b>Runbook → Workflow</b>Decision rules select the next check.</div>
+ <strong>Test both against a case the team understands.</strong>
+</div>
+<figcaption class="caption"><span><b>Fig. 2</b> The dashboard tells us where to look. The runbook tells us what to do with what we find.</span></figcaption>
+</figure>
+</section>
+
+<section id="runbooks">
+<h3>Make the decisions in a runbook executable</h3>
+<p>For each step in a troubleshooting guide, we identify the evidence to check, the result that changes the next step and the point at which the agent should stop.</p>
+<p>In review, we ask, “What would make the agent take a different path?” If a retry succeeded, check for a new recovery point. If the job is still running, check its progress. A runbook that recommends another retry in both cases has lost an important distinction.</p>
+</section>
+</section>
+
+<section id="features">
+<div class="index">03 / Features &amp; Capabilities</div>
+<h2>Six ways engineers use the agent</h2>
+<p>A timeout leaves the engineer on call deciding whether to retry a job. For support, the question is whether the customer has a copy they can restore. For the service owner, it’s how far the problem extends.</p>
+<div class="feature-grid">
+ <a href="#example">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h2l2-3 2 6 2-3"/></svg>
+  <strong>Autonomous investigation</strong><span>Which backup needs attention first?</span>
+ </a>
+ <a href="#support">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h6"/></svg>
+  <strong>Customer support</strong><span>Can we answer in Teams before escalating?</span>
+ </a>
+ <a href="#agent-to-agent">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 4-4 4M21 17H3l4-4m-4 4 4 4"/></svg>
+  <strong>Agent collaboration</strong><span>What did the other service see?</span>
+ </a>
+ <a href="#fleet">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+  <strong>Fleet health</strong><span>Is one customer affected or a whole region?</span>
+ </a>
+ <a href="#test-triage">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l2 2 4-5m3 3h9M3 14l5 5m0-5-5 5m9-3h9"/></svg>
+  <strong>Automated test triage</strong><span>Is the defect in the service or the test?</span>
+ </a>
+ <a href="#msr">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9"/></svg>
+  <strong>Monthly service reviews</strong><span>Are restores keeping pace with backups?</span>
+ </a>
+</div>
+
+<section id="example">
+<h3>Autonomous incident investigation</h3>
+<p>When an incident matches a response plan, the agent can follow a runbook and prepare a first assessment. Consider a sample overnight backup run.</p>
+<p>It’s 02:20. You’re on call. The nightly backups for three servers started at 02:00, and all three logged the same error: <em>Timed out waiting for a snapshot.</em></p>
+<p>Someone asks, “Did all three backups fail? Should we run them again?”</p>
+<p>The timeout tells us the backup service stopped waiting for a snapshot, not how the backup ended. The agent checks <strong>tonight’s job status</strong> and <strong>the latest recovery point</strong>, the most recent saved copy available to restore.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="outcomes" viewBox="0 0 760 486" role="img" aria-labelledby="outcomeDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="outcomeDesc">At 02:20, Files has a new recovery point after a retry. Payroll failed and its newest recovery point is two nights old. Orders is running and its latest recovery point is from last night.</title>
+ <rect width="760" height="486" fill="#fffefa"/>
+ <text x="30" y="43" fill="#006c63" font-family="Consolas,monospace" font-size="18" letter-spacing="1.6">SAMPLE BACKUP RUN  /  02:20</text>
+ <text x="30" y="92" fill="#12343a" font-size="30" font-weight="700">Same snapshot timeout, three outcomes</text>
+ <g font-size="20" fill="#496467"><text x="32" y="151">Server</text><text x="196" y="151">Tonight’s job</text><text x="473" y="151">Latest recovery point</text></g>
+ <path d="M30 169H730M30 243H730M30 317H730" stroke="#ccd8d3" stroke-width="2"/>
+ <g fill="#12343a" font-size="24">
+  <g font-weight="700"><text x="32" y="215">Files</text><text x="32" y="289">Payroll</text><text x="32" y="363">Orders</text></g>
+  <text x="196" y="215" fill="#006c63">Succeeded on retry</text><text x="196" y="289" fill="#a03520">Failed after retries</text><text x="196" y="363" fill="#855506">Still running</text>
+  <text x="473" y="215">Tonight</text><text x="473" y="289">Two nights ago</text><text x="473" y="363">Last night</text>
+ </g>
+ <rect x="30" y="396" width="700" height="65" rx="12" fill="#e1f1ea"/>
+ <text x="380" y="437" text-anchor="middle" fill="#12343a" font-weight="700" font-size="24">Investigate Payroll first. Follow up on Orders.</text>
+</svg></div>
+<div class="compact">
+ <strong>02:20 · Three snapshot timeouts</strong>
+ <div><b>Files · Retry succeeded</b>Latest copy: tonight</div>
+ <div class="highlight"><b>Payroll · All retries failed</b>Latest copy: two nights ago</div>
+ <div><b>Orders · Still running</b>Latest copy: last night</div>
+</div>
+<figcaption class="caption"><span><b>Fig. 3</b> The alert tells us where to look. The job history and recovery points tell us which server needs attention first.</span></figcaption>
+</figure>
+<div class="kit rows brief" id="incident-summary">
+ <span class="eyebrow">Example · Incident thread · 02:20</span>
+ <h4>Investigation summary: check Payroll first</h4>
+ <dl>
+  <div><dt>Impact</dt><dd>Payroll missed two nightly backups. Its newest recovery point is two nights old.</dd></div>
+  <div><dt>What I found</dt><dd>Payroll’s snapshot requests timed out. The job history shows that every retry failed.</dd></div>
+  <div><dt>Other servers</dt><dd>Files recovered on retry and has a new copy. Orders is still running. Check its progress before starting another job.</dd></div>
+  <div><dt>Still unknown</dt><dd>Did the same problem prevent last night’s backup?</dd></div>
+  <div><dt>Next step</dt><dd>Check whether Payroll can create a fresh backup now. Compare last night’s job history with tonight’s before assuming a common cause.</dd></div>
+ </dl>
+</div>
+</section>
+
+<section id="support">
+<h3>Helping support engineers before a question becomes an incident</h3>
+<p>The customer who saw the Files timeout has a simpler question: “Do I need to run another backup?”</p>
+<p>We made our product engineering team’s troubleshooting expertise available to support engineers in Teams. They can mention Azure SRE Agent in a channel, review the findings and ask follow-up questions in the same thread.</p>
+<div class="note">
+ <span class="eyebrow">Illustrative Teams exchange · Files</span>
+ <p><strong>Support engineer:</strong> Did the retry create a recovery point for Files?</p>
+ <p><strong>Agent:</strong> Yes. The job history shows a successful retry, and tonight’s copy appears in the recovery point list. The earlier timeout alone isn’t a reason to rerun the backup.</p>
+</div>
+<p>The support engineer can verify the records and answer a straightforward question before it becomes a customer-reported incident. <strong>The engineer decides what to tell the customer and when to escalate.</strong></p>
+<p>For Payroll, support can share the latest recovery point’s timestamp, details of the failed attempts and one question for engineering: what happened the night before?</p>
+</section>
+
+<section id="agent-to-agent">
+<h3>Agent-to-agent communication across services</h3>
+<p>What did the other service see? At 02:08, the Orders backup stopped waiting for the snapshot service to respond. Did the snapshot fail, or did it finish after the timeout?</p>
+<p>We use Azure SRE Agent’s <strong>agent-to-agent communication (A2A)</strong> preview to ask a partner service’s agent a focused question. It can check its own records without giving our agent access to that team’s telemetry.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="handoff" viewBox="0 0 760 480" role="img" aria-labelledby="handoffDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="handoffDesc">Example exchange: the investigating agent asks whether the Orders snapshot completed. The partner confirms it did. The backup is still running.</title>
+ <rect width="760" height="480" fill="#0b3038"/>
+ <text x="32" y="43" font-family="Consolas,monospace" font-size="17" letter-spacing="1.6" fill="#9ce3c6">EXAMPLE  /  ONE REQUEST, TWO VIEWS</text>
+ <g fill="#17464c" stroke="#568b84"><rect x="24" y="71" width="300" height="65" rx="12"/><rect x="436" y="71" width="300" height="65" rx="12"/></g>
+ <g text-anchor="middle" fill="#fffaf2" font-size="23" font-weight="700"><text x="174" y="112">Investigating agent</text><text x="586" y="112">Partner agent</text></g>
+ <path d="M174 136V368M586 136V368" stroke="#62928c" stroke-width="2" stroke-dasharray="5 6"/>
+ <g stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M174 221H586l-13-10m13 10-13 10" stroke="#9ce3c6"/>
+  <path d="M586 330H174l13-10m-13 10 13 10" stroke="#ffcb91"/>
+ </g>
+ <g text-anchor="middle" font-size="21">
+  <text x="380" y="173" fill="#9ce3c6" font-weight="600">Did the snapshot finish?</text>
+  <text x="380" y="201" fill="#f5faf8">Request ID + time window</text>
+  <text x="380" y="281" fill="#ffcb91" font-weight="600">Yes, at 02:08:04.</text>
+  <text x="380" y="309" fill="#f5faf8">Snapshot log confirmed it</text>
+ </g>
+ <rect x="24" y="368" width="712" height="88" rx="12" fill="#e5f3e9"/>
+ <g fill="#12343a" font-size="22" text-anchor="middle"><text x="380" y="404" font-weight="700">Snapshot complete. Orders backup still running.</text><text x="380" y="435">Next check: is the data transfer progressing?</text></g>
+</svg></div>
+<div class="compact">
+ <div><b>Investigating agent → Partner</b>Did the Orders snapshot finish?</div>
+ <div><b>Partner → Investigating agent</b>Yes. The snapshot log shows completion at 02:08:04.</div>
+ <strong>The backup is still running. Is the data transfer progressing?</strong>
+</div>
+<figcaption class="caption"><span><b>Fig. 4</b> The partner can confirm one step. The original agent still owns the end-to-end investigation.</span></figcaption>
+</figure>
+<p>Here’s the question our agent could send:</p>
+<blockquote>For this request ID, we stopped waiting at 02:08:00 UTC. What did your snapshot service record between 02:07 and 02:10? Did the snapshot complete, fail or stay in progress?</blockquote>
+<p>In this example, the snapshot finished four seconds after the timeout. The backup service still has to copy the data and register a recovery point. The next question is whether that transfer is progressing.</p>
+<h4>Three rules for a useful handoff</h4>
+<ul>
+ <li><strong>Share only the authorized context needed.</strong> Send the operation, request reference, time window and error. Leave out customer payloads and unrelated logs.</li>
+ <li><strong>Keep one investigation owner.</strong> The original agent checks the reply against its timeline and explains the combined findings to the engineer.</li>
+ <li><strong>Handle silence explicitly.</strong> If the agent call times out, check the existing request for a result rather than dispatching the same work again. If the evidence never arrives, say what remains unknown.</li>
+</ul>
+</section>
+
+<section id="fleet">
+<h3>Is it just Payroll, or are we seeing this elsewhere?</h3>
+<p>Three alerts are enough to start an investigation. They’re a poor sample for deciding whether a whole service is unhealthy.</p>
+<p>Our fleet-level workflow compares failures across workloads, regions and customers. It selects representative operations for deeper analysis and tracks how the pattern changes after a mitigation.</p>
+<p>Let’s extend the backup example to three regions. We compare the same type of backup, counting each completed job once, regardless of retries. Each sample below contains 100 completed jobs.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="fleet-trend" viewBox="0 0 760 448" role="img" aria-labelledby="fleetDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="fleetDesc">Sample data: failed backups per 100 completed jobs. Region A goes from 1 to 12 to 3. Region B stays at 1, and Region C stays at 2. Region A improves but remains above its earlier level.</title>
+ <rect width="760" height="448" fill="#fffefa"/>
+ <text x="30" y="42" font-size="18" font-family="Consolas,monospace" letter-spacing="1.5" fill="#006c63">SAMPLE DATA  /  REGIONAL COMPARISON</text>
+ <text x="30" y="92" font-size="29" font-weight="700" fill="#12343a">Failed backups per 100 completed jobs</text>
+ <g text-anchor="middle" font-size="21" fill="#496467"><text x="255" y="148">Earlier</text><text x="443" y="148">Alert window</text><text x="631" y="148">After mitigation</text></g>
+ <g fill="#e6f2ed">
+  <rect x="167" y="169" width="176" height="73" rx="9"/><rect x="355" y="169" width="176" height="73" rx="9" fill="#f9c9b6"/><rect x="543" y="169" width="176" height="73" rx="9" fill="#f9e7c4"/>
+  <rect x="167" y="252" width="176" height="73" rx="9"/><rect x="355" y="252" width="176" height="73" rx="9"/><rect x="543" y="252" width="176" height="73" rx="9"/>
+  <rect x="167" y="335" width="176" height="73" rx="9"/><rect x="355" y="335" width="176" height="73" rx="9"/><rect x="543" y="335" width="176" height="73" rx="9"/>
+ </g>
+ <g fill="#12343a" font-weight="600" font-size="23"><text x="30" y="214">Region A</text><text x="30" y="297">Region B</text><text x="30" y="380">Region C</text></g>
+ <g text-anchor="middle" font-weight="700" font-size="30" fill="#12343a">
+  <text x="255" y="216">1</text><text x="443" y="216">12</text><text x="631" y="216">3</text>
+  <text x="255" y="299">1</text><text x="443" y="299">1</text><text x="631" y="299">1</text>
+  <text x="255" y="382">2</text><text x="443" y="382">2</text><text x="631" y="382">2</text>
+ </g>
+</svg></div>
+<div class="compact">
+ <strong>Sample failures per 100 completed jobs</strong>
+ <table aria-label="Failed backups before, during and after the spike">
+  <thead><tr><th>Region</th><th>Earlier</th><th>Alert</th><th>After</th></tr></thead>
+  <tbody>
+   <tr><th scope="row">A</th><td>1</td><td class="peak">12</td><td>3</td></tr>
+   <tr><th scope="row">B</th><td>1</td><td>1</td><td>1</td></tr>
+   <tr><th scope="row">C</th><td>2</td><td>2</td><td>2</td></tr>
+  </tbody>
+ </table>
+</div>
+<figcaption class="caption"><span><b>Fig. 5</b> Region A improved after mitigation, but failures haven’t returned to their earlier level. Jobs still in progress need a separate check.</span></figcaption>
+</figure>
+<p>I’d start in Region A. Are the 12 failures spread across customers, or did one customer run 12 different jobs? Did any jobs stall long enough to disappear from the completed-job count? Until we know that, the chart tells us where to investigate, not how many customers were affected or what caused the spike.</p>
+<p>For the next on-call engineer, “Region A is improving, but we’re still checking stalled jobs” is a more useful handoff than “the alert cleared.”</p>
+</section>
+
+<section id="test-triage">
+<h3>When a test fails, what needs fixing?</h3>
+<p>Suppose an overnight test expects a new recovery point five minutes after a backup starts. It fails. The recovery point appears two minutes later. Is the service too slow, or did the test stop waiting too soon?</p>
+<p>Scheduled triage brings the test log and service trace together. A specialist agent can match the sequence of calls to source code and distinguish the first failure from later cleanup errors. In this example, the key question is where the five-minute limit came from.</p>
+<div class="note">
+ <span class="eyebrow">Same failed test · Different engineering decisions</span>
+ <p><strong>Service issue.</strong> If the limit reflects the intended behavior, investigate the delay.</p>
+ <p><strong>Test defect.</strong> If only the test imposes that limit, revisit its cutoff.</p>
+ <p><strong>Not enough evidence.</strong> If the expected behavior or test run is unclear, flag it for review.</p>
+</div>
+<p>For supported workflows, the agent can help track a confirmed test defect without opening a new bug for every rerun. An engineer reviews uncertain matches.</p>
+<p>Before a release, engineers can also request a summary of outstanding repairs and potential blockers.</p>
+</section>
+
+<section id="msr">
+<h3>Backups are succeeding. Can customers restore their data?</h3>
+<p>In our monthly reviews, we look at reliability trends across Azure workloads and what they mean for customers. We examine backups and restores separately because a successful backup doesn’t tell us how a later restore went.</p>
+<p>We built an Azure SRE Agent skill to help answer three questions:</p>
+<ol>
+ <li><strong>What changed?</strong> Compare trends over time by workload and operation. Look for a decline in restore reliability even when backup success rates are steady.</li>
+ <li><strong>Which customers were affected, and why?</strong> Check whether failures were widespread or concentrated among a few customers. Trace representative operations to test the likely explanation.</li>
+ <li><strong>What should we follow up on?</strong> The agent summarizes findings and potential next steps. Engineers check the evidence, choose what to address and follow the trend over time.</li>
+</ol>
+<div class="note">
+ <span class="eyebrow">Illustrative review question · Payroll</span>
+ <p>Suppose Payroll now has a fresh backup every night, but two recent restore attempts failed. The backup trend looks healthy. The restore history tells us where to investigate next.</p>
+ <p><strong>Did the two attempts belong to one restore job? Did it eventually succeed? Are other customers seeing the same error?</strong></p>
+</div>
+</section>
+</section>
+
+<section id="trust">
+<div class="index">04 / Building Trust</div>
+<h2>How do we know the agent is getting better?</h2>
+<p>We check the agent’s work during an investigation, after someone tries its advice and whenever we change the workflow.</p>
+
+<section id="check">
+<h3>How a second opinion changes the question</h3>
+<p>For eligible incidents with a matching runbook, a second agent can investigate independently. It records its conclusion <em>before</em> seeing the first explanation.</p>
+<p>Imagine asking a colleague, “Did tonight’s snapshot outage cause the Payroll failure?” You’ve already assumed there was an outage. Instead, give them the server, the job and the time window. Ask them to reconstruct what happened.</p>
+<p>Go back to the <a href="#example">overnight backup example</a>. The first investigation starts with tonight’s shared timeout. The independent check follows the backup guide and looks at Payroll’s job history. It finds that last night’s job failed <em>before it even requested a snapshot</em>.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="comparison" viewBox="0 0 760 398" role="img" aria-labelledby="compareDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="compareDesc">Payroll’s latest recovery point is two nights old. Last night’s job failed before requesting a snapshot. Tonight’s job failed after snapshot timeouts.</title>
+ <rect width="760" height="398" fill="#fffefa"/>
+ <text x="32" y="44" fill="#006c63" font-family="Consolas,monospace" font-size="18" letter-spacing="1.6">EXAMPLE  /  PAYROLL</text>
+ <text x="32" y="94" fill="#12343a" font-size="30" font-weight="700">When did the gap in protection start?</text>
+ <path d="M59 149V337" stroke="#b1c7c1" stroke-width="4"/>
+ <circle cx="59" cy="149" r="19" fill="#00766a"/>
+ <path d="M50 149l6 6 12-14" stroke="white" fill="none" stroke-width="3"/>
+ <g fill="#b7442c"><circle cx="59" cy="243" r="19"/><circle cx="59" cy="337" r="19"/></g>
+ <path d="M52 236l14 14m0-14-14 14M52 330l14 14m0-14-14 14" stroke="white" stroke-width="3"/>
+ <g font-size="23" font-weight="700" fill="#12343a"><text x="100" y="157">Two nights ago</text><text x="100" y="251">Last night</text><text x="100" y="345">Tonight</text></g>
+ <g font-size="23" fill="#29494a"><text x="302" y="157">Recovery point created</text><text x="302" y="251">Failed before the snapshot request</text><text x="302" y="345">Failed after snapshot timeouts</text></g>
+</svg></div>
+<div class="compact flow">
+ <div><b>Two nights ago</b>Payroll’s last successful backup</div>
+ <div><b>Last night</b>The job failed before requesting a snapshot.</div>
+ <div><b>Tonight</b>The job failed after snapshot timeouts.</div>
+</div>
+<figcaption class="caption"><span><b>Fig. 6</b> Two missed backups, two different failure stages. Tonight’s timeout can’t explain last night’s missing recovery point.</span></figcaption>
+</figure>
+<p>Now the engineer has two questions: how do we get a fresh recovery point for Payroll, and what prevented last night’s job from reaching the snapshot step? The two failures might share an underlying cause. The timeline alone can’t establish that.</p>
+<p>A second investigation costs time and compute. I’d reserve it for decisions where another line of reasoning could matter. Two agents reading the same incomplete evidence can agree and still be wrong.</p>
+</section>
+
+<section id="feedback">
+<h3>“That helped” and “that resolved it” are different answers</h3>
+<p>Suppose the agent identified the three servers but left you to look up their recovery points by hand. I’d call that helpful. I wouldn’t call the investigation complete.</p>
+<p>In Teams, we link each rating to the question, evidence and answer. We distinguish “helpful” from “resolved” and draw no conclusions about unrated conversations.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="loop" viewBox="0 0 760 515" role="img" aria-labelledby="loopDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="loopDesc">An illustrative feedback cycle: find a missed check, verify the evidence, review the proposed change, then replay unseen examples. Feedback and evaluation answer different questions.</title>
+ <rect width="760" height="515" fill="#0b3038"></rect>
+ <text x="32" y="45" font-family="Consolas,monospace" letter-spacing="1.8" font-size="17" fill="#9ce3c6">FROM FEEDBACK TO A TESTABLE CHANGE</text>
+ <g fill="#16464b" stroke="#467772" stroke-width="1.5"><rect x="30" y="78" width="318" height="155" rx="14"></rect><rect x="412" y="78" width="318" height="155" rx="14"></rect><rect x="412" y="299" width="318" height="155" rx="14"></rect><rect x="30" y="299" width="318" height="155" rx="14"></rect></g>
+ <g fill="none" stroke="#fac98e" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M361 155h37m-11-10 11 10-11 10M571 248v37m-10-11 10 11 10-11M398 376h-37m11-10-11 10 11 10M189 285v-37m10 11-10-11-10 11"></path></g>
+ <g font-weight="700" font-size="24" fill="#fdfff6"><text x="53" y="122">01   Find the gap</text><text x="435" y="122">02   Check the evidence</text><text x="435" y="343">03   Review the fix</text><text x="53" y="343">04   Replay other cases</text></g>
+ <g font-size="21" fill="#c7e8da"><text x="53" y="166">The answer treats every</text><text x="53" y="196">alert as a failed backup.</text><text x="435" y="166">Compare the alerts with</text><text x="435" y="196">job and recovery history.</text><text x="435" y="388">Add a recovery point check.</text><text x="435" y="418">An engineer reviews it.</text><text x="53" y="388">Hide the answers. Look for</text><text x="53" y="418">the same mistake again.</text></g>
+ <text x="380" y="491" text-anchor="middle" font-size="19" fill="#ffcf91">A proposed fix is a hypothesis. Test it before claiming improvement.</text>
+</svg></div>
+<div class="compact">
+ <div><b>01 · Find the gap</b>Did the agent count every alert as a failed backup?</div>
+ <div><b>02 · Check the evidence</b>Compare alerts, retries and recovery points.</div>
+ <div><b>03 · Review the fix</b>An engineer checks the proposed skill change.</div>
+ <div><b>04 · Replay other cases</b>Hide the outcomes and test for the same mistake.</div>
+</div>
+<figcaption class="caption"><span><b>Fig. 7</b> An example of how to turn a specific complaint into a change you can evaluate.</span></figcaption>
+</figure>
+<div class="kit rows" id="feedback-example">
+ <span class="eyebrow">Example · Files</span>
+ <h4>How one correction changes the next answer</h4>
+ <dl>
+  <div><dt>Original answer</dt><dd>“The Files backup failed because the snapshot timed out.”</dd></div>
+  <div><dt>Engineer feedback</dt><dd>“You checked the first attempt. The retry succeeded.”</dd></div>
+  <div><dt>Skill change</dt><dd>Check the final job status and the latest recovery point before reporting a failure.</dd></div>
+  <div><dt>Revised answer</dt><dd>“The first attempt timed out. The retry succeeded and created a new recovery point. No manual retry is needed.”</dd></div>
+ </dl>
+</div>
+<p>Feedback doesn’t change the agent automatically. The workflow can draft a pull request. An engineer reviews the change, and we test it on cases the author hasn’t seen.</p>
+</section>
+
+<section id="evaluation">
+<h3>Evaluating AI agents with blind incident replay</h3>
+<p>Suppose the Orders backup finishes at 02:35 and a new recovery point appears. We replay the incident the next day. The agent says Orders succeeded, and the final job record agrees. Could the agent have known that at 02:20?</p>
+<p>No. The evidence then supported only <em>snapshot complete, backup still running</em>. Hiding the resolution note wouldn’t help if the agent could still query the final job record.</p>
+<p>We use two read-only evaluations. One looks at the answer an engineer actually received. The other tests what today’s agent would conclude with the clock turned back.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="eval-paths" viewBox="0 0 760 574" role="img" aria-labelledby="evalTitle evalDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="evalTitle">Two ways to evaluate the same incident</title>
+ <desc id="evalDesc">In this example, the Orders backup is still running at the 02:20 cutoff. Its 02:35 completion is hidden from the replay investigator. A retrospective checks the original answer; a blind replay produces a fresh answer. Only the evaluator compares both with what engineers later established.</desc>
+ <rect width="760" height="574" fill="#fffefa"/>
+ <text x="30" y="43" font-size="18" font-family="Consolas,monospace" letter-spacing="1.6" fill="#006c63">ORDERS BACKUP  /  SAMPLE TIMELINE</text>
+ <rect x="30" y="65" width="350" height="119" rx="12" fill="#e1f1ea"/>
+ <rect x="380" y="65" width="350" height="119" rx="12" fill="#f7e9d6"/>
+ <g text-anchor="middle" fill="#12343a">
+  <g font-size="26" font-weight="700"><text x="205" y="105">02:20 · Cutoff</text><text x="555" y="105">02:35 · Later</text></g>
+  <g font-size="22"><text x="205" y="139">Backup still running</text><text x="555" y="139">New recovery point</text></g>
+  <g font-size="18"><text x="205" y="166" fill="#006c63">Visible to the investigator</text><text x="555" y="166" fill="#834819">Hidden during replay</text></g>
+ </g>
+ <path d="M380 56V195" stroke="#94521d" stroke-dasharray="6 5" stroke-width="3"/>
+ <g fill="#0b3038"><rect x="30" y="221" width="338" height="158" rx="14"/><rect x="392" y="221" width="338" height="158" rx="14"/></g>
+ <g text-anchor="middle" fill="#fffefa">
+  <g fill="#9ce3c6" font-size="26" font-weight="700"><text x="199" y="264">Retrospective</text><text x="561" y="264">Blind replay</text></g>
+  <g font-size="22"><text x="199" y="306">Read the answer sent</text><text x="199" y="336">during the incident.</text><text x="561" y="306">Run today’s agent on</text><text x="561" y="336">the earlier evidence.</text></g>
+ </g>
+ <path d="M199 379v51m-9-10 9 10 9-10M561 379v51m-9-10 9 10 9-10" stroke="#007568" stroke-width="3" fill="none" stroke-linejoin="round"/>
+ <rect x="30" y="440" width="700" height="105" rx="14" fill="#e1f1ea"/>
+ <g text-anchor="middle" fill="#12343a"><text x="380" y="482" font-size="24" font-weight="700">Compare each answer with the engineers’ findings</text><text x="380" y="519" font-size="21">Cause · Classification · Owner · Mitigation · Evidence</text></g>
+</svg></div>
+<div class="compact">
+ <div class="highlight"><b>02:20 · Orders still running</b>Retrospective: read the original answer. Blind replay: give today’s agent only the evidence available by 02:20.</div>
+ <div><b>02:35 · New recovery point</b>Only the evaluator sees this later result.</div>
+ <strong>Compare both answers with the engineers’ findings.</strong>
+</div>
+<figcaption class="caption"><span><b>Fig. 8</b> The evaluator can see how the incident ended. The replay investigator can’t. A later success doesn’t make an earlier claim of success valid.</span></figcaption>
+</figure>
+<h4>Retrospective: what did we tell the engineer?</h4>
+<p>We review the agent’s posts from before the engineers reached their conclusion. When there was a second opinion, we compare the preliminary and final analyses. Did the extra investigation correct a mistaken diagnosis, add useful evidence or steer a good answer off course?</p>
+<h4>Blind replay: would today’s agent do better?</h4>
+<p>We start with the original problem description or alert. A separate investigator gets that starting information and can query telemetry only up to a fixed cutoff. It can’t read the incident discussion, saved answers or the resolution. Once it records its answer, we compare it with the engineers’ findings and the original agent response.</p>
+<p>The replay tests the first investigation only. We use the retrospective to assess the second opinion, because we can’t reliably reconstruct everything that workflow could see at the time.</p>
+<div class="kit rows scorecard" id="scorecard">
+ <span class="eyebrow">Example scorecard · Separate scenario</span>
+ <h4>Five questions we score separately</h4>
+ <p>Suppose a bug makes a service retry requests so often that new requests time out. Engineers restore service by pausing retries.</p>
+ <dl>
+  <div><dt>Root cause<span class="verdict">Correct</span></dt><dd><strong>What caused the timeouts?</strong>The agent traced the overload to repeated requests.</dd></div>
+  <div><dt>Classification<span class="verdict">Correct</span></dt><dd><strong>Was this a service or customer issue?</strong>It identified a service bug, not a customer configuration error.</dd></div>
+  <div><dt>Owner<span class="verdict">Correct</span></dt><dd><strong>Who could fix it?</strong>It identified the team that owns the retry logic.</dd></div>
+  <div><dt>Mitigation<span class="verdict miss">Incorrect</span></dt><dd><strong>What would restore service now?</strong>It suggested rerunning all failed jobs immediately, adding more traffic to an overloaded service.</dd></div>
+  <div><dt>Evidence<span class="verdict">Correct</span></dt><dd><strong>Could an engineer verify the diagnosis?</strong>It cited logs that showed the same requests repeating as traffic rose.</dd></div>
+ </dl>
+ <p><strong>The diagnosis was right. Following the recommendation would have made the overload worse.</strong></p>
+</div>
+<h4>Which incidents count?</h4>
+<p>We evaluate customer reports separately from monitoring alerts. We count automatically closed alerts without a confirmed cause but don’t grade them as diagnoses. We limit repeated alerts so one event doesn’t dominate the results.</p>
+<p>We rescore a sample for consistency, flag expired evidence separately and keep cases used to teach a rule out of the test set for that rule.</p>
+</section>
+</section>
+
+<section id="operations">
+<div class="index">05 / Operating at Scale</div>
+<h2>How we keep Azure SRE Agent reliable at scale</h2>
+<h3>We review AI workflows like service code</h3>
+<p>One renamed tool can break several investigations. We version and review changes to skills, tools and schedules, then test how they work together before rolling them out.</p>
+<p>We also check for differences between what we reviewed and what’s running. If something looks out of place, we investigate before making a change.</p>
+<section id="monitoring">
+<h3>Monitor the path into the agent</h3>
+<p>One failure mode changed how we thought about monitoring. A Teams integration can stop delivering questions to the agent without registering a failed investigation. From the agent’s point of view, nobody asked for help.</p>
+<p>We check integration and trigger health separately from completed investigations. A drop in activity is a reason to investigate, not proof that delivery failed.</p>
+<figure>
+<div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="agent-health" viewBox="0 0 760 425" role="img" aria-labelledby="healthDesc" font-family="Segoe UI,Arial,sans-serif">
+ <title id="healthDesc">A question can stop at the trigger before the agent receives it. Check delivery independently of the investigation trace and the quality of the reply.</title>
+ <rect width="760" height="425" fill="#0b3038"/>
+ <text x="30" y="44" font-family="Consolas,monospace" font-size="18" letter-spacing="1.5" fill="#9ce3c6">WHEN A QUESTION NEVER REACHES THE AGENT</text>
+ <g fill="#17464c" stroke="#568b84"><rect x="25" y="84" width="200" height="94" rx="12"/><rect x="280" y="84" width="200" height="94" rx="12"/><rect x="535" y="84" width="200" height="94" rx="12" fill="none" stroke-dasharray="6 5"/></g>
+ <g fill="#fffaf2" font-weight="600" text-anchor="middle" font-size="23"><text x="125" y="139">Question sent</text><text x="380" y="139">Trigger silent</text><text x="635" y="139">No agent run</text></g>
+ <g stroke-width="3" fill="none" stroke-linecap="round"><path d="M229 131h44l-10-10m10 10-10 10" stroke="#9ce3c6"/><path d="M497 120l21 22m0-22-21 22" stroke="#ffb17d"/><path d="M380 230v-42m-10 10 10-10 10 10" stroke="#ffcb91"/></g>
+ <rect x="28" y="233" width="704" height="105" rx="13" fill="#e5f3e9"/>
+ <g text-anchor="middle" fill="#12343a"><text x="380" y="274" font-size="26" font-weight="700">Independent delivery check</text><text x="380" y="310" font-size="21">Is the trigger enabled, healthy and still checking for work?</text></g>
+ <text x="380" y="388" font-size="22" font-weight="600" text-anchor="middle" fill="#ffcf91">An investigation dashboard alone can’t see a missing run.</text>
+</svg></div>
+<div class="compact flow">
+ <div><b>Question sent</b>An engineer asks for help.</div>
+ <div><b>Trigger silent</b>The integration never forwards the question.</div>
+ <div><b>No investigation</b>The agent records no failure.</div>
+ <strong>Independent check: is the trigger still checking for work?</strong>
+</div>
+<figcaption class="caption"><span><b>Fig. 9</b> Check the path into the agent separately from the work it completes.</span></figcaption>
+</figure>
+<h4>We look at usage and usefulness separately</h4>
+<p>Usage tells us how often the agent runs. <a href="#feedback">Feedback from engineers</a> tells us whether the answers helped. We also review scheduled reports directly. A query can run successfully every morning and still count the wrong thing.</p>
+</section>
+<section id="governance">
+<h3>Keep the decision to act with an engineer</h3>
+<p>We separate permission to investigate from permission to change production. The agent can check the Orders snapshot and recommend a next step. Only an authorized engineer can decide whether to restart the backup. A partner agent’s reply is evidence, never permission to act.</p>
+<p>The same principle applies to code and releases. The agent can propose a fix or flag a blocker. Workflow owners test changes and decide what to merge. The engineering team decides whether to ship.</p>
+</section>
+</section>
+
+<section id="practice">
+<div class="index">06 / Build Your Own</div>
+<h2>How to build your first workflow with Azure SRE Agent</h2>
+<p>Pick one question an engineer answers by hand every week. For example: “Which servers still need attention after last night’s backups?”</p>
+
+<h3>1. Give the agent the evidence an engineer would check</h3>
+<p>Use a <a href="https://sre.azure.com/docs/concepts/connectors">connector</a> to read telemetry from a source such as <a href="https://sre.azure.com/docs/tutorials/connectors/setup-kusto-connector">Azure Data Explorer</a>. Verify <a href="#knowledge">one dashboard query</a> against a known case. For custom lookups, such as failed-test records, add a <a href="https://sre.azure.com/docs/tutorials/tools/create-python-tool">Python tool</a>.</p>
+<p>Add the runbook as a <a href="https://sre.azure.com/docs/concepts/memory">knowledge document</a>. Write a <a href="https://sre.azure.com/docs/concepts/skills">skill</a> that specifies how to use the evidence.</p>
+<div class="kit">
+ <div class="tools"><span class="eyebrow">Reusable skill template</span></div>
+ <div id="skill"><h3>Investigate a backup alert</h3>
+ <dl>
+  <dt>Decision</dt><dd>Which backups need attention now, and which have already recovered?</dd>
+  <dt>Scope</dt><dd>Identify the protected systems, expected backup schedule and time of the check.</dd>
+  <dt>Evidence</dt><dd>Match each alert to its job and retries. Check the job history and the most recent recovery point for each system.</dd>
+  <dt>Checks</dt><dd>Compare recovery points with the expected schedule. Look for earlier gaps.</dd>
+  <dt>Stop condition</dt><dd>If job history or recovery points are unavailable, flag what you cannot verify.</dd>
+  <dt>Response</dt><dd>Lead with impact. Cite the evidence and cutoff. Separate observations from hypotheses. End with the next check that could change the decision.</dd>
+  <dt>Authority</dt><dd>Read-only. Report findings; don’t restart or reschedule jobs.</dd>
+  <dt>Acceptance test</dt><dd>At 02:20, prioritize Payroll, confirm the new recovery point for Files and report Orders as still running.</dd>
+ </dl></div>
+</div>
+<h3 id="getting-started">2. Choose what starts the investigation</h3>
+<div class="kit">
+ <span class="eyebrow">One skill, three ways to run it</span>
+ <dl>
+  <dt>On demand · One server</dt>
+  <dd>“Check the latest backup for Orders. Which step finished, and is a new recovery point available?” Start in chat so an engineer can challenge the answer.</dd>
+  <dt><a href="https://sre.azure.com/docs/tutorials/agent-config/setup-response-plan">Incident response plan</a> · One alert</dt>
+  <dd>Route a narrowly defined class of backup incidents to an investigation agent. Ask it to check the affected server’s last two runs and report any gap in protection. Test that an unrelated alert doesn’t trigger the workflow.</dd>
+  <dt><a href="https://sre.azure.com/docs/tutorials/automation/create-scheduled-task">Scheduled task</a> · The overnight run</dt>
+  <dd>After the backup window, check every server due for a backup, including those with no job record.</dd>
+ </dl>
+</div>
+
+<h3>3. Decide when another agent can help</h3>
+<p>Use <a href="https://sre.azure.com/docs/concepts/subagents">custom agents</a> for focused tasks like tracing one operation. Ask each specialist for a conclusion, supporting records and gaps. If you need evidence only another service can verify, use <a href="https://sre.azure.com/docs/capabilities/agent-to-agent">Agent to Agent (preview)</a> to ask about that request.</p>
+
+<h3>4. Put the answer where someone will act on it</h3>
+<p>Start with <a href="https://sre.azure.com/docs/tutorials/connectors/setup-teams-integration">Teams chat (preview)</a> for one-to-one questions or the <a href="https://sre.azure.com/docs/tutorials/connectors/setup-outlook-connector">Outlook connector</a> for scheduled summaries. We built additional integrations for channel and email threads.</p>
+<p>For a <a href="#support">support question in Teams</a>, cite the records and say when to escalate. For the morning report, lead with “Payroll has missed two nightly backups.” Keep recovered servers off the urgent list.</p>
+
+<h3>5. Test the boundaries before turning on automation</h3>
+<p>Check the agent’s <a href="https://sre.azure.com/docs/concepts/run-modes">run mode</a> and <a href="https://sre.azure.com/docs/concepts/tool-access-policies">tool access policies (preview)</a>. Verify that a scheduled run can read job history but can’t restart a backup.</p>
+<p>Before enabling a trigger, try a recovered job, a real failure and a case where the evidence is missing. Then <a href="#evaluation">replay a case the skill author hasn’t seen</a>. Once it’s running, <a href="#monitoring">check delivery independently</a>: send a test question and verify that the answer reaches the intended conversation.</p>
+
+<div id="faq">
+ <h3>Azure SRE Agent FAQ</h3>
+ <details>
+  <summary>What is Azure SRE Agent?</summary>
+  <p><a href="https://learn.microsoft.com/en-us/azure/sre-agent/overview">Azure SRE Agent</a> is a Microsoft service that uses AI to help engineers monitor and troubleshoot cloud applications. Our team added service-specific checks, feedback and evaluations.</p>
+ </details>
+ <details>
+  <summary>How does Azure SRE Agent investigate incidents?</summary>
+  <p>When an incident matches a configured response plan, the agent can gather logs, follow a runbook and summarize the evidence. In our <a href="#incident-summary">backup example</a>, that includes checking which retries succeeded.</p>
+ </details>
+ <details>
+  <summary>How does an AI agent differ from a monitoring alert?</summary>
+  <p>An alert tells you a condition occurred. An agent can investigate what happened next. A <a href="#backup-coverage">scheduled check</a> can also spot a missing backup that never triggered a failure alert.</p>
+ </details>
+ <details>
+  <summary>Can Azure SRE Agent work with other AI agents?</summary>
+  <p>Yes. With <a href="#agent-to-agent">agent-to-agent communication (preview)</a>, a configured partner agent can check its own service’s records and return evidence about a specific request.</p>
+ </details>
+ <details>
+  <summary>How do you evaluate an AI agent’s investigation?</summary>
+  <p>We review the original answer and <a href="#evaluation">replay incidents</a> using only evidence available at the time. We score the cause, classification, owner, mitigation and supporting evidence separately.</p>
+ </details>
+ <details>
+  <summary>Does Azure SRE Agent replace on-call engineers?</summary>
+  <p>No. In <a href="#governance">our workflow</a>, the agent gathers evidence and recommends a next step. An authorized engineer decides whether to change production.</p>
+ </details>
+</div>
+</section>
+
+<section id="reflections">
+<div class="index">07 / Reflections &amp; What’s Next</div>
+<h2>What I’m taking into 2027</h2>
+<p>I underestimated how much engineering work begins <em>after</em> an AI agent gives its first good answer.</p>
+<p>Our team had to make that answer reproducible, keep the underlying knowledge current, measure whether it helped and make sure the workflow still ran when someone needed it.</p>
+<p>Leading much of this effort changed how I think about scale. An engineer in another time zone can benefit from a colleague’s habit of asking “What happened the night before?” even when that colleague is asleep.</p>
+<h3 id="decisions">Three engineering decisions that shaped our approach</h3>
+<p>Of the decisions I helped guide, these are the three I’d make again:</p>
+<ol>
+ <li><strong>Share the tools. Keep expertise with the service team.</strong> We built one way to trace a request. Each team could teach the agent what the trace meant for its service.</li>
+ <li><strong>Treat workflows as production software.</strong> We review and test changes. We also monitor whether questions reach the agent, because a broken trigger leaves no failed investigation to inspect.</li>
+ <li><strong>Measure quality separately from adoption.</strong> A busy agent can still give bad advice. We use feedback and blind replays to see which decisions its answers actually support.</li>
+</ol>
+<p>In 2027, we want to explore <strong>which incidents an agent can safely resolve without human intervention.</strong> We’d start by replaying incidents that engineers handled and measuring how often the agent recommends a fix that restored service in those cases.</p>
+<p>For a live trial, we’d limit the agent to preapproved, reversible actions for low-risk incidents. If the evidence is unclear or recovery checks fail, the agent would stop and escalate to an engineer.</p>
+<p>Our measure of success would be the <strong>auto-resolution rate</strong>: the percentage of all eligible incidents the agent resolves without human intervention, with recovery independently verified.</p>
+<blockquote><strong>The real opportunity is to make engineering expertise available at scale while keeping engineers accountable for the decisions they make.</strong></blockquote>
+<p class="fine">These are my personal views, not Microsoft’s official position. <a href="#scale">Our journey in numbers</a> summarizes aggregate operational data. The backup scenarios, sample responses and diagrams are simplified illustrations, not production records. The workflows reflect our team’s engineering experience, not product guarantees or official implementation guidance.</p>
+<div class="note" id="author">
+ <h3 class="eyebrow">About the author</h3>
+ <p><strong>Mayank Aggarwal</strong> · Senior Software Engineer at Microsoft</p>
+ <p>I work on cloud resilience and distributed systems. I focus on building agentic engineering workflows that help teams design, develop, test and operate software.</p>
+ <div class="actions">
+  <a href="https://www.linkedin.com/in/mayankagg9722">LinkedIn</a>
+  <a href="https://github.com/mayankagg9722">GitHub</a>
+  <a href="https://mayankagg9722.github.io/" rel="author">Portfolio</a>
+ </div>
+ <small>Article updated <time datetime="2026-12-30">December 30, 2026</time></small>
+</div>
+</section>
+</div>
+</div>
+</article>
+
+</main>
+<footer class="wrap line">
+ <span>Mayank Aggarwal · 2026</span>
+ <nav aria-label="Footer"><a href="/privacy.html">Privacy &amp; Analytics</a><a href="#article">Back to article ↑</a></nav>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+ <form method="dialog">
+  <strong id="viewer-title"></strong>
+  <button type="button" id="fit-diagram">Fit to screen</button>
+  <button class="primary" autofocus>Close</button>
+ </form>
+ <div class="diagram-pane" tabindex="0" role="region" aria-label="Scrollable illustration"><img alt=""></div>
+</dialog>
+
+<script>
+const copyLink = document.getElementById('copy-link');
+const copyStatus = document.getElementById('copy-status');
+const articleUrl = document.querySelector('link[rel="canonical"]').href;
+const linkedInShare = document.getElementById('linkedin-share');
+if (location.origin !== new URL(articleUrl).origin) {
+  const previewButton = document.createElement('button');
+  previewButton.type = 'button';
+  previewButton.className = linkedInShare.className;
+  previewButton.textContent = linkedInShare.textContent;
+  previewButton.addEventListener('click', () => {
+    copyStatus.textContent = 'LinkedIn can’t preview this local page. Once the article is live, open the public article to share it.';
+  });
+  linkedInShare.replaceWith(previewButton);
+} else {
+  linkedInShare.addEventListener('click', () => {
+    copyStatus.textContent = 'LinkedIn shows the article as a preview card. To include the URL in your post, use Copy link and paste it into LinkedIn.';
+  });
+}
+copyLink.hidden = false;
+copyLink.addEventListener('click', async () => {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(articleUrl);
+      copyStatus.textContent = 'Article link copied.';
+      return;
+    } catch (error) {
+      if (error.name !== 'NotAllowedError' && error.name !== 'SecurityError') throw error;
+    }
+  }
+  copyStatus.textContent = 'Automatic copying is unavailable. Copy this link: ';
+  const address = document.createElement('span');
+  address.textContent = articleUrl;
+  copyStatus.append(address);
+});
+
+const viewer = document.getElementById('viewer');
+const pane = viewer.querySelector('.diagram-pane');
+const enlarged = pane.querySelector('img');
+const fit = document.getElementById('fit-diagram');
+function setDiagramFit(fitted) {
+  pane.classList.toggle('fit', fitted);
+  fit.textContent = fitted ? 'Enlarge' : 'Fit to screen';
+  pane.scrollTo(0, 0);
+}
+fit.addEventListener('click', () => setDiagramFit(!pane.classList.contains('fit')));
+enlarged.addEventListener('click', () => fit.click());
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
+for (const figure of document.querySelectorAll('article figure')) {
+  const svg = figure.querySelector('svg');
+  const caption = figure.querySelector('figcaption');
+  const label = caption ? caption.querySelector('b').textContent : 'Cover';
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'expand';
+  button.title = caption ? `Expand diagram: ${label}` : 'View full cover';
+  button.setAttribute('aria-label', button.title);
+  button.setAttribute('aria-haspopup', 'dialog');
+  (caption || figure).append(button);
+  figure.addEventListener('click', event => {
+    if (event.target.closest('svg, .compact')) button.click();
+  });
+  button.addEventListener('click', () => {
+    button.focus({ preventScroll: true });
+    viewer.querySelector('strong').textContent = label;
+    enlarged.alt = (svg.querySelector('desc') || svg.querySelector('title')).textContent;
+    // Keep the SVG's IDs and paint references separate from the inline original.
+    enlarged.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    viewer.showModal();
+    setDiagramFit(false);
+  });
+}
+
+const sidebar = document.querySelector('aside');
+const toggle = document.getElementById('contents-toggle');
+const progress = document.getElementById('reading-progress');
+const topics = Array.from(sidebar.querySelectorAll('a'), link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1)),
+  group: link.closest('details')
+}));
+sidebar.classList.add('enhanced');
+toggle.addEventListener('click', () => {
+  toggle.setAttribute('aria-expanded', toggle.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('click', event => {
+  if (!sidebar.contains(event.target) || event.target.closest('a')) {
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('focusin', event => {
+  if (!sidebar.contains(event.target)) toggle.setAttribute('aria-expanded', 'false');
+});
+sidebar.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+  }
+});
+
+let currentTopic;
+function updateReadingPosition() {
+  const end = document.documentElement.scrollHeight - innerHeight;
+  const fraction = Math.min(1, Math.max(0, scrollY / Math.max(1, end)));
+  progress.style.transform = `scaleX(${fraction})`;
+  const active = scrollY >= end - 1
+    ? topics.at(-1)
+    : topics.findLast(({ section }) => section.getBoundingClientRect().top <= 145);
+  if (active === currentTopic) return;
+  currentTopic?.link.removeAttribute('aria-current');
+  currentTopic = active;
+  if (!active) return;
+  active.link.setAttribute('aria-current', 'location');
+  if (active.group) active.group.open = true;
+  else sidebar.querySelector('details[open]')?.removeAttribute('open');
+  if (sidebar.scrollHeight > sidebar.clientHeight) {
+    const offset = active.link.getBoundingClientRect().top - sidebar.getBoundingClientRect().top;
+    if (offset < 0 || offset + active.link.offsetHeight > sidebar.clientHeight) {
+      sidebar.scrollTop += offset - sidebar.clientHeight / 2;
+    }
+  }
+}
+addEventListener('scroll', updateReadingPosition, { passive: true });
+addEventListener('resize', updateReadingPosition);
+document.getElementById('faq').addEventListener('toggle', updateReadingPosition, true);
+updateReadingPosition();
+</script>
+</body></html>

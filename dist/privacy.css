@@ -1,0 +1,86 @@
+.privacy-page {
+  background: #faf9f5;
+  color: #102f35;
+  font: 1.0625rem/1.6 "Segoe UI", system-ui, sans-serif;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  max-width: 42rem;
+}
+
+.privacy-page a {
+  color: #006c63;
+  text-underline-offset: 3px;
+}
+
+.privacy-page h1, .privacy-page h2 {
+  line-height: 1.2;
+  margin: 1.5em 0 0;
+}
+
+.analytics-choice {
+  box-sizing: border-box;
+  background: #0b3038;
+  color: #f5fcfa;
+  border: 1px solid #42746e;
+  border-radius: 14px;
+  padding: 16px;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+html:has(#analytics-notice:not([hidden])) {
+  scroll-padding-bottom: calc(var(--analytics-notice-height, 0px) + 12px);
+}
+
+#analytics-notice {
+  position: sticky;
+  bottom: 12px;
+  z-index: 40;
+  width: min(48rem, 100% - 24px);
+  margin: 0 auto 12px;
+  max-height: 75dvh;
+  overflow: auto;
+  box-shadow: 0 6px 26px #0003;
+}
+
+.analytics-choice:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.analytics-choice p {
+  flex: 1 1 19rem;
+  margin: 0;
+}
+
+.analytics-choice a {
+  color: #9ce3c6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.analytics-buttons:not([hidden]) {
+  display: grid;
+  flex: 1 1 17rem;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.analytics-choice button {
+  background: #e0f1e9;
+  color: #102f35;
+  font: 600 14px/1.3 "Segoe UI", system-ui, sans-serif;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 6px;
+  cursor: pointer;
+}
+
+.analytics-choice button:hover { background: #9ce3c6; }
+.analytics-choice :focus-visible { outline: 3px solid #ffcf91; outline-offset: 3px; }
+
+@media print {
+  .analytics-choice { display: none !important; }
+}

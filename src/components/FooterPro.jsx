@@ -9,6 +9,7 @@ const FooterPro = () => {
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
     { name: 'Work', href: '#projects' },
+    { name: 'Articles', href: '#articles' },
     { name: 'Awards', href: '#awards' },
   ];
 
@@ -74,6 +75,9 @@ const FooterPro = () => {
           <p className="text-gray-500 text-sm">
             © {currentYear} Mayank Aggarwal. All rights reserved.
           </p>
+          <a href="/privacy.html" className="mt-2 inline-block py-2 text-sm text-gray-300 underline underline-offset-4 hover:text-white">
+            Privacy &amp; Analytics
+          </a>
         </div>
       </div>
     </footer>

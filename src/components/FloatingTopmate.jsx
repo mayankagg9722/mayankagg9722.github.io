@@ -10,7 +10,7 @@ const FloatingTopmate = () => {
       initial={{ opacity: 0, x: 100 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.5, delay: 1 }}
-      className="fixed right-6 bottom-6 z-50"
+      className="fixed right-6 bottom-6 max-lg:bottom-[calc(1.5rem+var(--analytics-notice-height,0px))] z-40"
     >
       <AnimatePresence>
         {isExpanded && (

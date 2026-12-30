@@ -4,6 +4,7 @@ import HeroPro from './components/HeroPro';
 import AboutPro from './components/AboutPro';
 import SkillsPro from './components/SkillsPro';
 import ProjectsPro from './components/ProjectsPro';
+import ArticlesPro from './components/ArticlesPro';
 import ExperiencePro from './components/ExperiencePro';
 import AwardsPro from './components/AwardsPro';
 import ContactPro from './components/ContactPro';
@@ -19,6 +20,7 @@ function App() {
         <AboutPro />
         <ExperiencePro />
         <ProjectsPro />
+        <ArticlesPro />
         <SkillsPro />
         <AwardsPro />
         <ContactPro />

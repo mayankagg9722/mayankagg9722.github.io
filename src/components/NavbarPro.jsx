@@ -11,7 +11,7 @@ const NavbarPro = () => {
       setIsScrolled(window.scrollY > 50);
       
       // Update active section based on scroll position
-      const sections = ['home', 'about', 'experience', 'projects', 'skills', 'awards', 'contact'];
+      const sections = ['home', 'about', 'experience', 'projects', 'articles', 'skills', 'awards', 'contact'];
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -24,6 +24,9 @@ const NavbarPro = () => {
       }
     };
     
+    const initialSection = document.getElementById(window.location.hash.slice(1));
+    initialSection?.scrollIntoView({ behavior: 'instant' });
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -32,6 +35,7 @@ const NavbarPro = () => {
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
     { name: 'Work', href: '#projects' },
+    { name: 'Articles', href: '#articles' },
     { name: 'Awards', href: '#awards' },
   ];
 
@@ -80,7 +84,7 @@ const NavbarPro = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link.href)}
-                  className={`px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
+                  className={`px-2 lg:px-4 py-2 text-sm font-medium rounded-lg transition-all duration-200 ${
                     isActive 
                       ? 'text-white bg-white/10' 
                       : 'text-gray-400 hover:text-white hover:bg-white/5'
