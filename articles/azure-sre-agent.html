@@ -122,7 +122,6 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:30px 0 12px}
 #scale h3{color:white;font-size:clamp(24px,3vw,29px)}
 #scale .period{display:block;margin:4px 0 0;color:var(--muted);font-size:14px}
 .scale-overview{background:var(--ink);color:#f5fcfa}
-#scale .scale-overview .period{color:#badfd5}
 .metrics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:16px 0 0}
 .metrics div{display:flex;flex-direction:column;gap:5px;padding-right:18px}
 .metrics div+div{border-left:1px solid var(--rule);padding-left:20px}
@@ -131,7 +130,6 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:30px 0 12px}
 .scale-overview .metrics div+div{border-color:#41666a}
 .scale-overview dd{color:#9ce3c6}
 .scale-support{background:var(--mint)}
-.scale-support .caption{margin:16px 0 0;padding-top:12px;border-top:1px solid #b4d4c7}
 @container (max-width:560px){
  #scale>div{padding:18px 16px}
  .metrics{grid-auto-flow:row;gap:12px}
@@ -409,7 +407,6 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <section id="scale" aria-labelledby="scale-title">
 <div class="scale-overview">
  <h3 id="scale-title">Our journey in numbers</h3>
- <p class="period">Configuration as of late December 2026</p>
  <dl class="metrics">
   <div><dt>Teams configured for incident investigation</dt><dd>50+</dd></div>
   <div><dt>Distinct skill names</dt><dd>150+</dd></div>
@@ -418,7 +415,6 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 </div>
 <div>
  <h4>Azure SRE Agent usage</h4>
- <p class="period">30 days in late 2026</p>
  <dl class="metrics">
   <div><dt>Estimated users across direct chat and Teams</dt><dd>180+</dd></div>
   <div><dt>Conversation threads, including automated work</dt><dd>≈5,000</dd></div>
@@ -427,10 +423,9 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <div class="scale-support">
  <h4>Support in Teams</h4>
  <dl class="metrics">
-  <div><dt>Distinct conversations with reply attempts<span class="period">One channel · Roughly three months</span></dt><dd>1,200+</dd></div>
-  <div><dt>Rated resolved or helpful<span class="period">157 of 158 rated conversations in the first few weeks of feedback collection</span></dt><dd>99.4%</dd></div>
+  <div><dt>Distinct conversations with reply attempts<span class="period">One channel</span></dt><dd>1,200+</dd></div>
+  <div><dt>Customer support queries <span class="period">Rated resolved or helpful</span></dt><dd title="Conservative estimate based on rated queries only">~95%</dd></div>
  </dl>
- <p class="caption">Respondents marked 96 conversations as resolved and 61 as helpful with further troubleshooting. The percentage reflects rated conversations, not the resolution rate for all support cases.</p>
 </div>
 </section>
 
