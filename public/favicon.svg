@@ -1,35 +1,5 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="favCodeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  
-  <!-- Background -->
-  <rect width="32" height="32" rx="4" fill="#0a0a0a"/>
-  
-  <!-- Terminal header -->
-  <rect width="32" height="4" rx="4" fill="#1a1a1a"/>
-  <circle cx="3" cy="2" r="0.7" fill="#ef4444" opacity="0.8"/>
-  <circle cx="6" cy="2" r="0.7" fill="#f59e0b" opacity="0.8"/>
-  <circle cx="9" cy="2" r="0.7" fill="#10b981" opacity="0.8"/>
-  
-  <!-- Code brackets -->
-  <path d="M8 10 L7 10 L7 22 L8 22" 
-        stroke="url(#favCodeGrad)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-  
-  <!-- MA text centered -->
-  <text x="16" y="19" 
-        font-family="'Courier New', monospace" 
-        font-size="12" 
-        font-weight="bold" 
-        text-anchor="middle"
-        fill="url(#favCodeGrad)">MA</text>
-  
-  <path d="M24 10 L25 10 L25 22 L24 22" 
-        stroke="url(#favCodeGrad)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-  
-  <!-- Cursor -->
-  <rect x="21" y="17" width="1.5" height="2" fill="#8b5cf6" opacity="0.8"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#0b1418"/>
+  <path d="M5 47 15 17l9 21 9-21 5 14M31 47l12-30 12 30M36 38h15" fill="none" stroke="#73dfbb" stroke-width="5.5" stroke-linejoin="round"/>
+  <circle cx="60" cy="45" r="3" fill="#ffb37a"/>
 </svg>

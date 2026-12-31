@@ -14,16 +14,21 @@ This portfolio has been optimized for search engines with comprehensive SEO best
 - ✅ Robots meta tag for crawler instructions
 
 ### 2. **Structured Data (Schema.org)**
-The homepage includes three JSON-LD schemas:
-- **Person Schema**: Professional profile information
-- **WebSite Schema**: Portfolio website information
-- **ProfessionalService Schema**: Services offered
+The homepage links three JSON-LD entities by `@id`:
+- **ProfilePage**: The portfolio, with Mayank as its main entity
+- **Person**: The engineering profile, employer and public accounts
+- **WebSite**: The site and its author
+
+The Vite production build prerenders the React homepage before publishing. Check
+`npm run preview` with JavaScript disabled: the heading, work, article link and résumé
+should be present. Keep browser-only APIs out of component render functions so the
+build can render the same tree in Node. React hydrates this markup on page load.
 
 The [Azure SRE Agent article](public/articles/azure-sre-agent.html) includes static
 `BlogPosting` JSON-LD. Keep the headline aligned with the visible heading and the author URL
 with the portfolio. Use the simplified 1200 x 630 social image for Open Graph and X, and
-the 16:9, 4:3 and square artwork for search. The article and portfolio keep the full cover.
-Keep the static homepage article link in sync with the React card. List canonical pages,
+the 16:9, 4:3 and square artwork for search. The homepage uses the square artwork.
+Update the article card in `src/components/ArticlesPro.jsx`. List canonical pages,
 not section fragments, in the sitemap.
 
 ### 3. **Technical SEO**
@@ -40,8 +45,8 @@ not section fragments, in the sitemap.
 - ✅ Code splitting for faster load times
 - ✅ Terser minification
 - ✅ Vendor chunk separation
-- ✅ DNS prefetch for external resources
-- ✅ Preconnect hints
+- ✅ Prerendered homepage and preloaded WebP portrait
+- ✅ Font preconnect hints
 
 ### 5. **Image Optimization**
 - ✅ Descriptive alt text with keywords
@@ -86,7 +91,8 @@ not section fragments, in the sitemap.
 - Home: `/#home`
 - Articles: `/#articles`
 - Azure SRE Agent: `/articles/azure-sre-agent.html`
-- About: `/#about`
+- Selected work: `/#work`
+- About and community: `/#about`
 - Experience: `/#experience`
 - Projects: `/#projects`
 - Skills: `/#skills`
@@ -101,6 +107,9 @@ not section fragments, in the sitemap.
 - Microsoft Engineer
 
 **Secondary Keywords:**
+- Agentic AI and engineering workflows
+- Azure SRE Agent
+- Cloud resilience
 - Azure Cosmos DB
 - Kubernetes Expert
 - Cloud Infrastructure
@@ -115,9 +124,9 @@ not section fragments, in the sitemap.
 ## Social Media Optimization
 
 ### Open Graph Preview
-- **Title**: Mayank Aggarwal - Senior Software Engineer @ Microsoft
-- **Description**: Specializing in Azure Cosmos DB, Kubernetes, and Cloud Infrastructure
-- **Image**: Professional photo (photo.jpg)
+- **Title**: Mayank Aggarwal | Senior Software Engineer at Microsoft
+- **Description**: Selected engineering work and writing on agentic AI, cloud resilience and distributed systems.
+- **Image**: `public/portfolio-social.png` (1200 × 630)
 
 ### Twitter Card Preview
 - **Card Type**: Summary Large Image

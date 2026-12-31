@@ -20,69 +20,34 @@ The portfolio will be available at `http://localhost:5174` (or the next availabl
 npm run build
 ```
 
-Output will be in the `dist/` folder, ready for deployment.
+Output will be in the `dist/` folder. Use `npm run preview` to check the prerendered
+homepage before deployment. `npm run dev` renders the homepage in the browser.
 
 ## 🎨 Customization Priority
 
 ### STEP 1: Update Personal Info (10 minutes)
 
-#### `src/components/HeroEnhanced.jsx`
-- Line 63: Change name from "Mayank"
-- Line 77: Update role/title
-- Line 85: Change location
-- Lines 97-108: Customize animated taglines
-- Line 123: Update CTA button text
-
-#### `src/components/ContactCLI.jsx`
-- Line 201: Update email address
-- Line 208: Update location
-- Lines 38-54: Modify CLI commands responses
-- Lines 214-218: Add your social media links
+- `src/components/HeroPro.jsx`: name, role, introduction, portrait and résumé.
+- `src/config/seo.config.js`: shared social profiles and contact email.
+- `src/components/ContactPro.jsx`: mentorship and contact links.
+- `index.html`: page title, social preview and linked profile metadata.
 
 ### STEP 2: Customize Projects (20 minutes)
 
-#### `src/components/SystemArchitecture.jsx`
-Replace the 3 systems (lines 14-96) with your own:
-- System title and description
-- Architecture nodes and connections
-- Impact metrics
-
-#### `src/components/ProjectsEnhanced.jsx`
-Update projects array (lines 12-145) with your work:
-- Project details
-- Problem, Solution, Architecture, Impact sections
-- Before/after metrics
+- `src/components/ExperiencePro.jsx`: selected engineering contributions and public references.
+- `src/components/ProjectsPro.jsx`: independent projects and expandable details.
+- `src/components/ArticlesPro.jsx`: featured writing and article link.
 
 ### STEP 3: Update Skills & Experience (15 minutes)
 
-#### `src/components/SkillsRadar.jsx`
-- Lines 12-54: Modify skill categories and proficiency levels
-- Add your technologies and projects
-
-#### `src/components/HowIThink.jsx`
-- Lines 11-193: Replace with your problem-solving examples
-- Show your engineering thought process
-
-#### `src/components/Experience.jsx`
-- Update work history timeline
+- `src/components/SkillsPro.jsx`: focus areas and links to relevant work.
+- `src/components/ExperiencePro.jsx`: role timeline and technology stack.
+- `src/components/AboutPro.jsx` and `AwardsPro.jsx`: community work and recognition.
 
 ### STEP 4: Branding (5 minutes)
 
-#### `tailwind.config.js`
-```javascript
-colors: {
-  primary: {
-    light: '#6366f1',  // Your brand color
-    DEFAULT: '#4f46e5',
-    dark: '#4338ca',
-  },
-  accent: {
-    light: '#ec4899',  // Accent color
-    DEFAULT: '#db2777',
-    dark: '#be185d',
-  }
-}
-```
+Use the dark and light theme variables in `src/index.css`. Keep the portrait
+and 1200 × 630 homepage social preview in `public/` in sync with the profile.
 
 ## 🚢 Deployment Options
 
@@ -112,8 +77,8 @@ npm run deploy
 
 - [ ] All personal info updated
 - [ ] Projects showcase your best work
-- [ ] Skills radar reflects expertise
-- [ ] Contact form works
+- [ ] Focus areas and technology stack reflect expertise
+- [ ] Email, profile and mentoring links work
 - [ ] Dark/light mode toggle smooth
 - [ ] Mobile responsive (test on phone)
 - [ ] All links work
@@ -137,14 +102,9 @@ npm run deploy
 # Kill the process or the app will use next available port automatically
 ```
 
-### Build Warnings
-The large chunk size warning is expected due to Three.js. It's optimized and lazy-loaded.
-
-### 3D Elements Not Showing
-Make sure Three.js installed correctly:
-```bash
-npm install three @react-three/fiber @react-three/drei --save
-```
+### Prerender issues
+If the homepage build reports a missing `window` or `document`, move browser-only
+logic into an event handler or effect. Verify that `dist/index.html` contains the profile.
 
 ## 💡 Pro Tips
 

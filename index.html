@@ -1,139 +1,88 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    
-    <!-- Primary Meta Tags -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mayank Aggarwal - Senior Software Engineer @ Microsoft | Cloud & Kubernetes Expert</title>
-    <script defer src="/analytics.js"></script>
-    <meta name="title" content="Mayank Aggarwal - Senior Software Engineer @ Microsoft | Cloud & Kubernetes Expert" />
-    <meta name="description" content="Senior Software Engineer at Microsoft specializing in Azure Cosmos DB, Kubernetes, Cloud Infrastructure & Distributed Systems. Expert in scalable cloud solutions, data protection, and enterprise-grade reliability." />
-    <meta name="keywords" content="Mayank Aggarwal, Senior Software Engineer, Microsoft, Azure, Kubernetes, Cloud Computing, Distributed Systems, Azure Cosmos DB, AKS, DevOps, Software Architecture, Cloud Infrastructure, Data Protection, System Design" />
+    <title>Mayank Aggarwal | Senior Software Engineer at Microsoft</title>
+    <meta name="description" content="Mayank Aggarwal, Senior Software Engineer at Microsoft, building resilient Azure services, distributed systems and agentic AI engineering workflows." />
     <meta name="author" content="Mayank Aggarwal" />
-    <meta name="robots" content="index, follow" />
-    <meta name="language" content="English" />
-    <meta name="revisit-after" content="7 days" />
-    
-    <!-- Canonical URL -->
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://mayankagg9722.github.io/" />
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/logo.svg" />
-    
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preload" as="image" href="/portrait.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap" rel="stylesheet" />
+    <noscript>
+      <style>
+        .theme-button, .menu-toggle { display: none !important; }
+        @media (max-width: 879px) {
+          .masthead { position: static; }
+          .masthead .header-row { height: auto; flex-wrap: wrap; padding-top: 10px; }
+          #menu:not(.is-open) { position: static; display: flex; flex-wrap: wrap; width: 100%; order: 3; gap: 0 16px; padding: 0; }
+        }
+      </style>
+    </noscript>
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch (error) {
+        if (error.name !== 'SecurityError') throw error;
+        console.warn('The saved theme is unavailable. Using dark mode.');
+      }
+    </script>
+    <script defer src="/analytics.js"></script>
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://mayankagg9722.github.io/" />
-    <meta property="og:title" content="Mayank Aggarwal - Senior Software Engineer @ Microsoft" />
-    <meta property="og:description" content="Senior Software Engineer at Microsoft specializing in Azure Cosmos DB, Kubernetes, and Cloud Infrastructure. Building scalable systems that power modern enterprises." />
-    <meta property="og:image" content="https://mayankagg9722.github.io/photo.jpg" />
-    <meta property="og:site_name" content="Mayank Aggarwal Portfolio" />
-    <meta property="og:locale" content="en_US" />
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://mayankagg9722.github.io/" />
-    <meta property="twitter:title" content="Mayank Aggarwal - Senior Software Engineer @ Microsoft" />
-    <meta property="twitter:description" content="Senior Software Engineer at Microsoft specializing in Azure Cosmos DB, Kubernetes, and Cloud Infrastructure. Building scalable systems that power modern enterprises." />
-    <meta property="twitter:image" content="https://mayankagg9722.github.io/photo.jpg" />
-    
-    <!-- Performance & Security -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-    
-    <!-- Structured Data (JSON-LD) -->
+    <meta property="og:site_name" content="Mayank Aggarwal" />
+    <meta property="og:title" content="Mayank Aggarwal | Senior Software Engineer at Microsoft" />
+    <meta property="og:description" content="Selected engineering work and writing on agentic AI, cloud resilience and distributed systems." />
+    <meta property="og:image" content="https://mayankagg9722.github.io/portfolio-social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mayank Aggarwal, Senior Software Engineer at Microsoft. Agentic AI, cloud resilience and distributed systems." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mayank Aggarwal | Senior Software Engineer at Microsoft" />
+    <meta name="twitter:description" content="Selected engineering work and writing on agentic AI, cloud resilience and distributed systems." />
+    <meta name="twitter:image" content="https://mayankagg9722.github.io/portfolio-social.png" />
+    <meta name="twitter:image:alt" content="Mayank Aggarwal, Senior Software Engineer at Microsoft. Agentic AI, cloud resilience and distributed systems." />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Mayank Aggarwal",
-      "url": "https://mayankagg9722.github.io/",
-      "image": "https://mayankagg9722.github.io/photo.jpg",
-      "jobTitle": "Senior Software Engineer",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Microsoft"
-      },
-      "description": "Senior Software Engineer at Microsoft specializing in Azure Cosmos DB, Kubernetes, Cloud Infrastructure, and Distributed Systems",
-      "knowsAbout": [
-        "Azure",
-        "Kubernetes",
-        "Cloud Computing",
-        "Distributed Systems",
-        "Azure Cosmos DB",
-        "DevOps",
-        "Software Architecture",
-        "Data Protection",
-        "Microservices"
-      ],
-      "sameAs": [
-        "https://github.com/mayankagg9722",
-        "https://www.linkedin.com/in/mayankagg9722"
+      "@graph": [
+        {
+          "@type": "ProfilePage",
+          "@id": "https://mayankagg9722.github.io/#profile",
+          "url": "https://mayankagg9722.github.io/",
+          "name": "Mayank Aggarwal | Senior Software Engineer at Microsoft",
+          "mainEntity": { "@id": "https://mayankagg9722.github.io/#person" },
+          "isPartOf": { "@id": "https://mayankagg9722.github.io/#website" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://mayankagg9722.github.io/#person",
+          "name": "Mayank Aggarwal",
+          "url": "https://mayankagg9722.github.io/",
+          "image": "https://mayankagg9722.github.io/portrait.webp",
+          "jobTitle": "Senior Software Engineer",
+          "worksFor": { "@type": "Organization", "name": "Microsoft" },
+          "description": "Azure engineer, open-source contributor to Azure and Kubernetes projects, KubeCon Europe speaker and co-host of The Openers.",
+          "knowsAbout": ["Agentic AI", "Azure SRE Agent", "Cloud resilience", "Distributed systems", "Kubernetes", "Azure Cosmos DB", "Data protection"],
+          "sameAs": ["https://github.com/mayankagg9722", "https://www.linkedin.com/in/mayankagg9722"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://mayankagg9722.github.io/#website",
+          "name": "Mayank Aggarwal",
+          "url": "https://mayankagg9722.github.io/",
+          "author": { "@id": "https://mayankagg9722.github.io/#person" }
+        }
       ]
-    }
-    </script>
-    
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Mayank Aggarwal Portfolio",
-      "url": "https://mayankagg9722.github.io/",
-      "description": "Professional portfolio showcasing cloud infrastructure, Kubernetes, and distributed systems expertise",
-      "author": {
-        "@type": "Person",
-        "name": "Mayank Aggarwal"
-      }
-    }
-    </script>
-    
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      "name": "Mayank Aggarwal - Software Engineering",
-      "description": "Expert software engineering services in cloud infrastructure, Kubernetes, and distributed systems",
-      "provider": {
-        "@type": "Person",
-        "name": "Mayank Aggarwal"
-      },
-      "areaServed": "Worldwide",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Engineering Services",
-        "itemListElement": [
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Cloud Architecture Consulting"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Kubernetes Solutions"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "Distributed Systems Design"
-            }
-          }
-        ]
-      }
     }
     </script>
   </head>
   <body>
-    <noscript>
-      <a href="/articles/azure-sre-agent.html" class="text-teal-300">From On-Demand Debugging to Agentic Operations with Azure SRE Agent</a>
-    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

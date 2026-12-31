@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { SEO_CONFIG } from '../config/seo.config';
 
 /**
  * SEO Component for managing document head metadata
@@ -21,7 +22,7 @@ export const useSEO = ({
     if (description) {
       updateMetaTag('name', 'description', description);
       updateMetaTag('property', 'og:description', description);
-      updateMetaTag('property', 'twitter:description', description);
+      updateMetaTag('name', 'twitter:description', description);
     }
 
     // Update keywords
@@ -32,19 +33,19 @@ export const useSEO = ({
     // Update OG image
     if (ogImage) {
       updateMetaTag('property', 'og:image', ogImage);
-      updateMetaTag('property', 'twitter:image', ogImage);
+      updateMetaTag('name', 'twitter:image', ogImage);
     }
 
     // Update OG title
     if (title) {
       updateMetaTag('property', 'og:title', title);
-      updateMetaTag('property', 'twitter:title', title);
+      updateMetaTag('name', 'twitter:title', title);
     }
 
     // Update canonical URL
     if (url) {
       updateMetaTag('property', 'og:url', url);
-      updateMetaTag('property', 'twitter:url', url);
+      updateMetaTag('name', 'twitter:url', url);
       updateCanonicalLink(url);
     }
   }, [title, description, keywords, ogImage, url]);
@@ -84,11 +85,11 @@ const updateCanonicalLink = (url) => {
  * Default SEO configuration for the portfolio
  */
 export const DEFAULT_SEO = {
-  title: 'Mayank Aggarwal - Senior Software Engineer @ Microsoft | Cloud & Kubernetes Expert',
-  description: 'Senior Software Engineer at Microsoft specializing in Azure Cosmos DB, Kubernetes, Cloud Infrastructure & Distributed Systems. Expert in scalable cloud solutions, data protection, and enterprise-grade reliability.',
-  keywords: 'Mayank Aggarwal, Senior Software Engineer, Microsoft, Azure, Kubernetes, Cloud Computing, Distributed Systems, Azure Cosmos DB, AKS, DevOps, Software Architecture',
-  ogImage: 'https://mayankagg9722.github.io/photo.jpg',
-  url: 'https://mayankagg9722.github.io/',
+  title: SEO_CONFIG.meta.title,
+  description: SEO_CONFIG.meta.description,
+  keywords: SEO_CONFIG.meta.keywords.join(', '),
+  ogImage: new URL(SEO_CONFIG.meta.ogImage, SEO_CONFIG.site.url).href,
+  url: SEO_CONFIG.site.url,
 };
 
 export default useSEO;

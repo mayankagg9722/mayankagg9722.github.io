@@ -1,125 +1,49 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
-import { Cloud, Code, Database, Shield, Layers, Boxes } from 'lucide-react';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
-const SkillsPro = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+const focus = [
+  {
+    title: 'Agentic AI',
+    text: 'Investigation workflows, multi-agent collaboration and evaluation.',
+    href: '#articles',
+    drawing: <>
+      <path d="m9 13 15 9 15-9M24 22v17M9 13v18l15 8 15-8V13L24 5Z" />
+      <circle cx="24" cy="22" r="5" /><circle cx="9" cy="13" r="3" />
+      <circle cx="39" cy="13" r="3" /><circle cx="24" cy="39" r="3" />
+    </>,
+  },
+  {
+    title: 'Cloud resilience',
+    text: 'Backup and disaster recovery for Kubernetes and cloud databases.',
+    href: '#work',
+    drawing: <>
+      <path d="M13 34H11a9 9 0 0 1 0-18 14 14 0 0 1 27 2 8 8 0 0 1 1 16" />
+      <path d="m25 18 10 4v7q0 8-10 14-10-6-10-14v-7z" />
+      <path d="m20.5 30 3 3 6-7" />
+    </>,
+  },
+  {
+    title: 'Distributed systems',
+    text: 'Services that coordinate long-running operations across Azure.',
+    href: '#experience',
+    drawing: <>
+      <path d="m4 14 20-10 20 10-20 10zM4 14v5l20 10 20-10v-5M10 22l-6 3 20 10 20-10-6-3M10 28l-6 4 20 10 20-10-6-4M24 24v5" />
+    </>,
+  },
+];
 
-  const skillCategories = [
-    {
-      title: 'Cloud & Platform',
-      icon: Cloud,
-      color: 'from-blue-400 to-cyan-400',
-      description: 'Azure, Kubernetes, Docker, Terraform, Serverless',
-    },
-    {
-      title: 'Backend Engineering',
-      icon: Code,
-      color: 'from-purple-400 to-pink-400',
-      description: 'Go, C#, Node.js, Python, Microservices, REST/gRPC APIs',
-    },
-    {
-      title: 'Data & Storage',
-      icon: Database,
-      color: 'from-green-400 to-emerald-400',
-      description: 'Cosmos DB, PostgreSQL, Redis, Event-Driven Architecture',
-    },
-    {
-      title: 'DevOps & Observability',
-      icon: Layers,
-      color: 'from-orange-400 to-red-400',
-      description: 'CI/CD, Prometheus, Grafana, OpenTelemetry, GitOps',
-    },
-    {
-      title: 'Security & Compliance',
-      icon: Shield,
-      color: 'from-indigo-400 to-purple-400',
-      description: 'RBAC, Zero Trust, Backup/DR, Policy Management, Encryption',
-    },
-    {
-      title: 'Architecture & Design',
-      icon: Boxes,
-      color: 'from-yellow-400 to-orange-400',
-      description: 'Distributed Systems, High Availability, Scalability Patterns',
-    },
-  ];
-
+export default function SkillsPro() {
   return (
-    <section id="skills" ref={ref} className="py-16 md:py-20 bg-dark-800 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: 'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
-          backgroundSize: '50px 50px'
-        }} />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12 md:mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 md:mb-4 text-white">
-            Technology <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">Stack</span>
-          </h2>
-          <p className="text-base md:text-lg lg:text-xl text-gray-400 max-w-3xl mx-auto">
-            Not limited by tools-adaptable across the full stack to solve complex problems
-          </p>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {skillCategories.map((category, index) => {
-            const Icon = category.icon;
-            return (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="group relative"
-              >
-                <div className="h-full p-5 sm:p-6 md:p-8 rounded-2xl md:rounded-3xl bg-dark-900/60 backdrop-blur-sm border border-dark-700/50 hover:border-dark-600/50 transition-all">
-                  {/* Icon */}
-                  <div className={`inline-flex p-2 sm:p-2.5 md:p-3 rounded-lg md:rounded-xl bg-gradient-to-br ${category.color} bg-opacity-10 mb-4 md:mb-6`}>
-                    <Icon className="w-5 h-5 md:w-6 md:h-6 text-white" />
-                  </div>
-                  
-                  {/* Title */}
-                  <h4 className="text-base sm:text-lg md:text-xl font-bold text-white mb-2 md:mb-3">
-                    {category.title}
-                  </h4>
-                  
-                  {/* Description */}
-                  <p className="text-sm sm:text-base text-gray-400 leading-relaxed">
-                    {category.description}
-                  </p>
-
-                  {/* Hover gradient effect */}
-                  <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-5 transition-opacity`} />
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        {/* Bottom statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="mt-16 text-center"
-        >
-          <p className="text-sm sm:text-base md:text-lg text-gray-400 max-w-4xl mx-auto leading-relaxed">
-            Experienced in working across the entire technology stack - from infrastructure and backend systems 
-            to frontend interfaces and security implementations. Quick to learn new tools and frameworks as needed.
-          </p>
-        </motion.div>
-      </div>
+    <section id="skills" className="shell focus-strip" aria-label="Engineering focus">
+      {focus.map(item => (
+        <a key={item.title} href={item.href}>
+          <svg className="focus-icon" viewBox="0 0 48 48" aria-hidden="true">{item.drawing}</svg>
+          <div>
+            <h2>{item.title} <ArrowUpRight size={16} /></h2>
+            <p>{item.text}</p>
+          </div>
+        </a>
+      ))}
     </section>
   );
-};
-
-export default SkillsPro;
+}

@@ -9,25 +9,25 @@ import ExperiencePro from './components/ExperiencePro';
 import AwardsPro from './components/AwardsPro';
 import ContactPro from './components/ContactPro';
 import FooterPro from './components/FooterPro';
-import FloatingTopmate from './components/FloatingTopmate';
+import { ThemeProvider } from './context/ThemeContext';
 
 function App() {
   return (
-    <div className="min-h-screen bg-dark-900">
+    <ThemeProvider>
+      <a className="skip" href="#home">Skip to content</a>
       <NavbarPro />
-      <main role="main" aria-label="Main content">
+      <main>
         <HeroPro />
-        <AboutPro />
-        <ExperiencePro />
-        <ProjectsPro />
-        <ArticlesPro />
         <SkillsPro />
+        <ArticlesPro />
+        <ExperiencePro />
+        <AboutPro />
+        <ProjectsPro />
         <AwardsPro />
         <ContactPro />
       </main>
       <FooterPro />
-      <FloatingTopmate />
-    </div>
+    </ThemeProvider>
   );
 }
 

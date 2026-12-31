@@ -3,6 +3,15 @@
  * Central configuration for all SEO-related settings
  */
 
+export const social = {
+  github: 'https://github.com/mayankagg9722',
+  linkedin: 'https://www.linkedin.com/in/mayankagg9722/',
+  topmate: 'https://topmate.io/mayankagg9722',
+  twitter: 'https://twitter.com/Mayank9722',
+  email: 'mayankagg9722@gmail.com',
+  youtube: 'https://www.youtube.com/@_theopeners_',
+};
+
 export const SEO_CONFIG = {
   // Site Information
   site: {
@@ -17,7 +26,7 @@ export const SEO_CONFIG = {
     name: 'Mayank Aggarwal',
     jobTitle: 'Senior Software Engineer',
     company: 'Microsoft',
-    image: '/photo.jpg',
+    image: '/portrait.webp',
     location: {
       city: 'Bengaluru',
       country: 'India',
@@ -26,8 +35,9 @@ export const SEO_CONFIG = {
 
   // Default Meta Tags
   meta: {
-    title: 'Mayank Aggarwal - Senior Software Engineer @ Microsoft | Cloud & Kubernetes Expert',
-    description: 'Senior Software Engineer at Microsoft specializing in Azure Cosmos DB, Kubernetes, Cloud Infrastructure & Distributed Systems. Expert in scalable cloud solutions, data protection, and enterprise-grade reliability.',
+    title: 'Mayank Aggarwal | Senior Software Engineer at Microsoft',
+    description: 'Mayank Aggarwal, Senior Software Engineer at Microsoft, building resilient Azure services, distributed systems and agentic AI engineering workflows.',
+    ogImage: '/portfolio-social.png',
     keywords: [
       'Mayank Aggarwal',
       'Senior Software Engineer',
@@ -47,17 +57,14 @@ export const SEO_CONFIG = {
       'System Design',
       'Scalable Systems',
       'Enterprise Solutions',
-      'Full Stack Developer',
+      'Agentic AI',
+      'Cloud resilience',
+      'Azure SRE Agent',
     ],
   },
 
   // Social Media Links
-  social: {
-    github: 'https://github.com/mayankagg9722',
-    linkedin: 'https://www.linkedin.com/in/mayankagg9722',
-    twitter: 'https://twitter.com/mayankagg9722', // Update if available
-    email: 'contact@mayankagg9722.com', // Update with actual email
-  },
+  social,
 
   // Skills & Expertise
   skills: {
