@@ -67,10 +67,14 @@
     document.addEventListener('click', event => {
       const target = event.target.closest('a, button');
       if (!target) return;
-      if (target.matches('a[download]')) track('resume_download_click');
+      if (target.matches('a[download][href$=".pdf"]')) track('resume_download_click');
+      else if (target.id === 'copy-skill') track('skill_copy_click');
+      else if (target.id === 'download-skill') track('skill_download_click');
+      else if (target.matches('a[download][href$="incident-evaluation-checklist.md"]')) track('checklist_download_click');
       else if (target.matches('a[href^="https://topmate.io/"]')) track('topmate_click');
-      else if (target.id === 'linkedin-share') track('linkedin_share_click');
-      else if (target.id === 'copy-link') track('copy_link_click');
+      else if (target.matches('.linkedin-share')) track('linkedin_share_click');
+      else if (target.matches('.twitter-share')) track('twitter_share_click');
+      else if (target.matches('.copy-link')) track('copy_link_click');
       else if (target.matches('figure .expand')) track('illustration_expand');
     });
 

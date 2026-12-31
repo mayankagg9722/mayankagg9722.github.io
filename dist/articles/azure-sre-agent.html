@@ -14,20 +14,20 @@
 <meta property="article:author" content="https://mayankagg9722.github.io/">
 <meta property="article:section" content="Site Reliability Engineering">
 <meta property="article:published_time" content="2026-12-30">
-<meta property="article:modified_time" content="2026-12-30">
+<meta property="article:modified_time" content="2026-12-31">
 <meta property="og:url" content="https://mayankagg9722.github.io/articles/azure-sre-agent.html">
 <meta property="og:title" content="From On-Demand Debugging to Agentic Operations with Azure SRE Agent">
 <meta property="og:description" content="Three backups report the same timeout. Which one needs attention first? See how we use Azure SRE Agent to investigate incidents and test its recommendations.">
-<meta property="og:image" content="https://mayankagg9722.github.io/articles/azure-sre-agent.png">
+<meta property="og:image" content="https://mayankagg9722.github.io/articles/azure-sre-agent-social.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Signal towers across a mountain valley, with the article title and author Mayank Aggarwal">
+<meta property="og:image:alt" content="Azure SRE Agent: From debugging to agentic operations, by Mayank Aggarwal. Signal towers connect across a mountain valley.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="From On-Demand Debugging to Agentic Operations with Azure SRE Agent">
 <meta name="twitter:description" content="Three backups report the same timeout. Which one needs attention first? See how we use Azure SRE Agent to investigate incidents and test its recommendations.">
-<meta name="twitter:image" content="https://mayankagg9722.github.io/articles/azure-sre-agent.png">
-<meta name="twitter:image:alt" content="Signal towers across a mountain valley, with the article title and author Mayank Aggarwal">
+<meta name="twitter:image" content="https://mayankagg9722.github.io/articles/azure-sre-agent-social.png">
+<meta name="twitter:image:alt" content="Azure SRE Agent: From debugging to agentic operations, by Mayank Aggarwal. Signal towers connect across a mountain valley.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -35,9 +35,13 @@
   "mainEntityOfPage": "https://mayankagg9722.github.io/articles/azure-sre-agent.html",
   "headline": "From On-Demand Debugging to Agentic Operations with Azure SRE Agent",
   "description": "Learn how we used Azure SRE Agent to automate incident investigations, help support engineers and share troubleshooting expertise across services.",
-  "image": "https://mayankagg9722.github.io/articles/azure-sre-agent.png",
+  "image": [
+    "https://mayankagg9722.github.io/articles/azure-sre-agent-16x9.png",
+    "https://mayankagg9722.github.io/articles/azure-sre-agent-4x3.png",
+    "https://mayankagg9722.github.io/articles/azure-sre-agent-1x1.png"
+  ],
   "datePublished": "2026-12-30",
-  "dateModified": "2026-12-30",
+  "dateModified": "2026-12-31",
   "inLanguage": "en",
   "articleSection": "Site Reliability Engineering",
   "keywords": ["Azure SRE Agent", "Incident investigation", "AI agent evaluation", "GitHub Copilot SDK", "Model Context Protocol"],
@@ -77,17 +81,37 @@ nav{display:flex;gap:25px;align-items:center}
 nav a{color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
 nav a:hover,aside a:hover{text-decoration:underline}
 .eyebrow,.index,.caption b{font:700 12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}
-.hero{position:relative;margin-top:28px;border-radius:20px;overflow:hidden;background:#092e36}
+.hero{position:relative;margin-top:20px;border-radius:20px;overflow:hidden;background:#092e36}
 figure svg{display:block;width:100%;height:auto}
-.intro{padding:24px 0 28px;border-bottom:1px solid var(--rule)}
+@media screen{
+ .hero{aspect-ratio:160/63}
+ .hero svg{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+ .hero .pulse{transform:translate(115px,21px) scale(.82)}
+ .hero .coverText>text:first-child,.hero .coverText>text:last-child,.hero .coverText>path{display:none}
+}
+.intro{padding:14px 0;border-bottom:1px solid var(--rule)}
+.opening{margin:22px 0 0;color:var(--ink);font:clamp(19px,2vw,24px)/1.42 Georgia,serif;text-wrap:pretty}
+.opening strong{display:block;font:700 1.18em/1.25 var(--sans);letter-spacing:-.025em;margin-bottom:6px}
+.jump{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;margin-top:12px}
+.jump a{font:600 15px var(--sans);color:var(--teal);display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
 .byline{font-size:15px;gap:6px 15px;color:var(--muted)}
 .byline strong{color:var(--ink)}
 .actions{gap:8px}
-.intro .actions a{padding:10px 14px;border-radius:8px;text-decoration:none;font:600 14px var(--sans);display:inline-flex;align-items:center}
 .actions a,.actions button{min-height:44px}
-#copy-status:not(:empty){display:block;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
-#copy-status span{user-select:all}
-.layout{display:grid;grid-template-columns:clamp(218px,21vw,246px) minmax(0,740px);gap:32px;margin-top:42px;align-items:start}
+.share-bar{min-width:0;font:14px/1.5 var(--sans);color:var(--muted)}
+.share-row{display:flex;align-items:center}
+.share-row .eyebrow{margin-right:8px}
+.share-row :is(a,button){display:grid;place-items:center;width:44px;height:44px;padding:0;border:5px solid transparent;border-radius:50%;background:var(--mint) padding-box;color:var(--teal);outline-offset:-2px}
+.share-row .linkedin-share{background-color:#0a66c2;color:white}
+.share-row .twitter-share{background-color:#14191c;color:white}
+.share-row :is(a,button):hover{background-color:var(--teal);color:white}
+.share-row button[hidden]{display:none}
+.share-row svg{width:17px;height:17px;fill:currentColor}
+.share-status:not(:empty){display:block;max-width:36ch;margin-top:4px;overflow-wrap:anywhere}
+.share-status span{user-select:all}
+#reflections .share-bar{margin-top:28px}
+#reflections .share-status{max-width:none}
+.layout{display:grid;grid-template-columns:clamp(218px,21vw,246px) minmax(0,740px);gap:32px;margin-top:26px;align-items:start}
 aside{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;font-size:14px}
 aside nav{display:block}
 aside a{display:block;padding:6px 8px 6px 12px;border-left:2px solid var(--rule);color:var(--muted);font-weight:400}
@@ -125,15 +149,17 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:30px 0 12px}
 .metrics div{display:flex;flex-direction:column;gap:5px;padding-right:18px}
 .metrics div+div{border-left:1px solid var(--rule);padding-left:20px}
 .metrics div:last-child{padding-right:0}
-.metrics dd{order:-1;margin:0;font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--teal)}
+.metrics dd{order:-1;display:flex;align-items:center;gap:10px;margin:0;font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.15;color:var(--teal)}
+.metrics svg{width:25px;height:25px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .scale-overview .metrics div+div{border-color:#41666a}
 .scale-overview dd{color:#9ce3c6}
 .scale-support{background:var(--mint)}
 @container (max-width:560px){
  #scale>div{padding:18px 16px}
  .metrics{grid-auto-flow:row;gap:12px}
- .metrics div,.metrics div+div{display:grid;grid-template-columns:6rem 1fr;align-items:center;gap:10px;padding:0;border:0}
- .metrics dd{font-size:25px}
+ .metrics div,.metrics div+div{display:grid;grid-template-columns:7rem 1fr;align-items:center;gap:10px;padding:0;border:0}
+ .metrics dd{font-size:clamp(19px,6cqi,25px);gap:5px}
+ .metrics svg{width:18px;height:18px}
  .metrics dt{font-size:14px}
 }
 .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 34px}
@@ -196,6 +222,12 @@ blockquote p:last-child,.note p:last-child,.kit p:last-child{margin-bottom:0}
 .kit dl{margin:0}
 .kit dt{font-weight:700;color:var(--teal);margin-top:14px}
 .kit dd{margin:0}
+.resources{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule)}
+.resources a,.resources button{min-height:44px;font:600 15px var(--sans)}
+.resources a{display:inline-flex;align-items:center;gap:8px}
+.resources a::before{content:"↓";font-size:20px}
+.resources [role=status]:not(:empty){flex-basis:100%;color:var(--muted);font-size:15px}
+.resources textarea{width:100%;font:14px/1.5 var(--mono);padding:10px;border:1px solid var(--rule);border-radius:8px}
 .workflow{width:100%;table-layout:fixed;border-spacing:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;font:16px/1.45 var(--sans);margin:18px 0 28px}
 .workflow th,.workflow td{padding:12px 16px;text-align:left;vertical-align:top}
 .workflow th{background:var(--ink);color:white}
@@ -247,13 +279,18 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 @media(max-width:690px){
  aside.enhanced{top:55px}
  .wrap{width:91%}header .line{min-height:54px;gap:4px}.brand{font-size:14px;gap:6px}.brand svg{width:24px}nav{gap:12px}nav a{font-size:13px}
- .hero{margin-top:16px;border-radius:12px}.hidden-title{position:static;clip-path:none;width:auto;height:auto;overflow:visible;margin:22px 0 0}
- .hero svg{width:185%;margin-left:-85%}.hero .coverText{display:none}
- .intro{padding:14px 0 19px}.byline{display:block;font-size:14px}.byline strong,.byline span{display:block}
+ .hero{margin-top:16px;border-radius:12px;aspect-ratio:1.72}.hidden-title{position:static;clip-path:none;width:auto;height:auto;overflow:visible;margin:16px 0 0;font-size:clamp(27px,8vw,34px)}
+ .hero svg{width:164%}.hero .coverText{display:none}
+ .intro{padding:10px 0;gap:6px}.byline{display:block;font-size:14px}.byline strong,.byline span{display:block}
+ .opening{margin-top:16px}
+ .jump{gap:0 12px;margin-top:8px}
+ .jump a{font-size:14px}
  button{font-size:13px;padding:9px 10px}.story{font-size:18px;line-height:1.58}.lead{font-size:1.13em}.layout{margin-top:26px}.story>section+section{margin-top:42px}
  .kit,.note{padding:18px;font-size:16px}blockquote{padding-left:17px}.caption{font-size:13px}.story figure{margin:24px 0}#post{font-size:16px}
 }
 @media(max-width:600px){
+ .jump{justify-content:space-between;gap:0 6px}
+ .jump .eyebrow,.jump .extra{display:none}
  .workflow th,.workflow td{padding:10px;font-size:15px}
  .rows dl>div{grid-template-columns:1fr;gap:2px}
  .verdict{display:inline;margin-left:8px}
@@ -263,12 +300,19 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
  .feature-grid a::after{grid-area:1/3}
 }
 @media(max-width:360px){.brand svg{display:none}header .line{padding:8px 0}nav{gap:9px}}
+@media screen and (max-height:600px) and (max-width:600px){
+ .hero{aspect-ratio:2.3}
+ .hero svg{width:140%}
+ .hero .pulse{display:none}
+ .hidden-title{font-size:26px;margin-top:12px}
+ .opening{margin-top:12px}
+}
 @media print{
  @page{margin:17mm}
  body,html{background:#fff}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- header,aside,button,footer,#notice,#viewer,.intro .actions,#copy-status,.editor{display:none!important}
+ header,aside,button,footer,#notice,#viewer,.share-bar,.jump,.resources,.editor{display:none!important}
  .wrap,.layout{display:block;width:100%;max-width:none}.layout{margin-top:18px}
- .hero{margin:0}.hero svg{width:100%;margin:0}.hero .coverText{display:inline}
+ .hero{margin:0;aspect-ratio:auto}.hero svg{width:100%;margin:0}.hero .coverText{display:inline}
  .hidden-title{display:none}.intro{padding:12px 0}.story,#post,.kit,.note{font-size:12pt;line-height:1.48}
  .story section{margin-top:26px}h2{font-size:20pt}h3{font-size:14pt}
  h2,h3,h4,.index,dt{break-after:avoid}figure,.note,blockquote,li,.feature-grid a{break-inside:avoid}
@@ -305,7 +349,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
  <path d="M0 588Q231 540 460 593T852 572L988 530 1104 553 1200 486V630H0Z" fill="#07242e"></path>
  <g color="#d5f7db"><use href="#tower" transform="translate(733 457)"></use><use href="#tower" transform="translate(919 321) scale(.78)"></use><use href="#tower" transform="translate(1110 419) scale(1.2)"></use></g>
  <path d="M733 373Q784 247 919 255Q1042 202 1110 318" stroke="#ffe1a9" stroke-width="2.5" stroke-dasharray="6 8" fill="none"></path>
- <path d="M688 568H757L772 550 791 581 813 518 836 594 858 543 871 568H926L945 555 959 568H1144" stroke="#87e0bd" stroke-width="3" fill="none" stroke-linejoin="round"></path>
+ <path class="pulse" d="M688 568H757L772 550 791 581 813 518 836 594 858 543 871 568H926L945 555 959 568H1144" stroke="#87e0bd" stroke-width="3" fill="none" stroke-linejoin="round"></path>
  <g class="coverText" font-family="Segoe UI,Arial,sans-serif" fill="#fffaf1">
   <text x="62" y="81" font-family="Consolas,monospace" font-weight="bold" font-size="19" letter-spacing="3" fill="#9fe3c2">2026</text>
   <text font-weight="700" font-size="61" letter-spacing="-2"><tspan x="58" y="159">From On-Demand</tspan><tspan x="58" y="227">Debugging to</tspan><tspan x="58" y="295">Agentic Operations</tspan><tspan x="58" y="363">with Azure SRE Agent</tspan></text>
@@ -319,12 +363,29 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
  <div class="byline">
   <strong><a href="#author" rel="author">Mayank Aggarwal</a></strong><span>Senior Software Engineer at Microsoft</span><span>Published <time datetime="2026-12-30">December 30, 2026</time> · 22 min read</span>
  </div>
- <div class="actions">
-  <button id="copy-link" type="button" hidden>Copy link</button>
-  <a id="linkedin-share" class="primary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmayankagg9722.github.io%2Farticles%2Fazure-sre-agent.html" target="_blank" rel="noopener noreferrer">Share on LinkedIn</a>
+ <div class="share-bar" role="group" aria-label="Share this article">
+  <div class="share-row">
+   <span class="eyebrow">Share</span>
+   <a class="linkedin-share" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmayankagg9722.github.io%2Farticles%2Fazure-sre-agent.html" target="_blank" rel="noopener noreferrer" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="4" r="2.3"/><path d="M2 8h4v14H2zm7 0h4v2c1-1.6 2.6-2.4 4.5-2.4 3.6 0 5 2.2 5 6V22h-4.2v-7.5c0-2.1-.6-3.2-2.4-3.2-2 0-2.7 1.4-2.7 3.4V22H9z"/></svg>
+   </a>
+   <a class="twitter-share" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmayankagg9722.github.io%2Farticles%2Fazure-sre-agent.html" target="_blank" rel="noopener noreferrer" title="Share on X (Twitter)" aria-label="Share on X (Twitter)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M2 2h6.5L14 9.3 20.3 2h2L15 10.6 23 22h-6.5l-6-8.2L3.4 22h-2l8.1-9.5L2 2Zm3 1.6L17.3 20.4H20L7.7 3.6Z"/></svg>
+   </a>
+   <button class="copy-link" type="button" title="Copy link" aria-label="Copy link" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M10 13.9a5 5 0 0 0 7.1 0l3.3-3.3a5 5 0 0 0-7.1-7.1l-1.9 1.9m2.6 4.7a5 5 0 0 0-7.1 0l-3.3 3.3a5 5 0 0 0 7.1 7.1l1.9-1.9"/></svg>
+   </button>
+  </div>
+  <span class="share-status" role="status"></span>
  </div>
 </div>
-<span id="copy-status" role="status"></span>
+<p class="opening"><strong>Not every failure is an emergency.</strong>Three servers report the same backup error. One recovers, one is still running and one has missed two nights of backups. How can an AI agent tell which one needs attention first?</p>
+<nav class="jump" aria-label="Article shortcuts">
+ <span class="eyebrow">Jump to</span>
+ <a href="#example" aria-label="Investigation example"><span class="extra">Investigation&nbsp;</span>Example</a>
+ <a href="#pattern">Architecture</a>
+ <a href="#practice">Build your own</a>
+</nav>
 <div class="layout">
 <aside>
  <span class="eyebrow" id="topics">In this article</span>
@@ -406,23 +467,23 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <div class="scale-overview">
  <h3 id="scale-title">Our journey in numbers</h3>
  <dl class="metrics">
-  <div><dt>Livesite Incident Teams Nodes are configured</dt><dd>50+</dd></div>
-  <div><dt>Distinct investigation skills</dt><dd>150+</dd></div>
-  <div><dt>Active scheduled workflows</dt><dd>100+</dd></div>
+  <div><dt>Incident response teams configured</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1M16 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 4 5v1"/></svg>50+</dd></div>
+  <div><dt>Investigation skills</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>150+</dd></div>
+  <div><dt>Active scheduled workflows</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>100+</dd></div>
  </dl>
 </div>
 <div>
  <h4>Azure SRE Agent usage</h4>
  <dl class="metrics">
-  <div><dt>Estimated users</dt><dd>180+</dd></div>
-  <div><dt>On-demand and automated conversation threads</dt><dd>≈5,000</dd></div>
+  <div><dt>Estimated users</dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2"/></svg>180+</dd></div>
+  <div><dt>Conversation threads<span class="period">On-demand and automated</span></dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-8l-6 4v-5a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3zM7 9h10M7 13h6"/></svg>≈5,000</dd></div>
  </dl>
 </div>
 <div class="scale-support">
  <h4>Support in Teams</h4>
  <dl class="metrics">
-  <div><dt>Distinct support conversations<span class="period">One channel</span></dt><dd>1,200+</dd></div>
-  <div><dt>Customer support queries <span class="period">Rated resolved or helpful</span></dt><dd title="Conservative estimate based on rated queries only">~95%</dd></div>
+  <div><dt>Distinct support conversations<span class="period">One channel</span></dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v5a5 5 0 0 1-5 5h-4"/><rect x="3" y="12" width="4" height="7" rx="1.5"/><rect x="17" y="12" width="4" height="7" rx="1.5"/></svg>1,200+</dd></div>
+  <div><dt>Positive feedback among rated conversations<span class="period">Resolved or helpful</span></dt><dd><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-5 1-3c3 0 4 2 3 5l-1 2h6a2 2 0 0 1 2 2.5l-2 8a2 2 0 0 1-2 1.5H7"/></svg>95%+</dd></div>
  </dl>
 </div>
 </section>
@@ -845,6 +906,9 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
   <div><dt>Evidence<span class="verdict">Correct</span></dt><dd><strong>Could an engineer verify the diagnosis?</strong>It cited logs that showed the same requests repeating as traffic rose.</dd></div>
  </dl>
  <p><strong>The diagnosis was right. Following the recommendation would have made the overload worse.</strong></p>
+ <div class="resources">
+  <a href="/articles/incident-evaluation-checklist.md" download>Download evaluation checklist (.md)</a>
+ </div>
 </div>
 <h4>Which incidents count?</h4>
 <p>We evaluate customer reports separately from monitoring alerts. We count automatically closed alerts without a confirmed cause but don’t grade them as diagnoses. We limit repeated alerts so one event doesn’t dominate the results.</p>
@@ -900,9 +964,9 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <h3>1. Give the agent the evidence an engineer would check</h3>
 <p>Use a <a href="https://sre.azure.com/docs/concepts/connectors">connector</a> to read telemetry from a source such as <a href="https://sre.azure.com/docs/tutorials/connectors/setup-kusto-connector">Azure Data Explorer</a>. Verify <a href="#knowledge">one dashboard query</a> against a known case. For custom lookups, such as failed-test records, add a <a href="https://sre.azure.com/docs/tutorials/tools/create-python-tool">Python tool</a>.</p>
 <p>Add the runbook as a <a href="https://sre.azure.com/docs/concepts/memory">knowledge document</a>. Write a <a href="https://sre.azure.com/docs/concepts/skills">skill</a> that specifies how to use the evidence.</p>
-<div class="kit">
+<div class="kit" id="skill">
  <div class="tools"><span class="eyebrow">Reusable skill template</span></div>
- <div id="skill"><h3>Investigate a backup alert</h3>
+ <div><h3>Investigate a backup alert</h3>
  <dl>
   <dt>Decision</dt><dd>Which backups need attention now, and which have already recovered?</dd>
   <dt>Scope</dt><dd>Identify the protected systems, expected backup schedule and time of the check.</dd>
@@ -913,6 +977,12 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
   <dt>Authority</dt><dd>Read-only. Report findings; don’t restart or reschedule jobs.</dd>
   <dt>Acceptance test</dt><dd>At 02:20, prioritize Payroll, confirm the new recovery point for Files and report Orders as still running.</dd>
  </dl></div>
+ <div class="resources">
+  <button type="button" class="primary" id="copy-skill" hidden>Copy skill template</button>
+  <a href="/articles/backup-investigation.md" id="download-skill" download>Download sample skill (.md)</a>
+  <span role="status" id="skill-status"></span>
+  <textarea hidden readonly rows="6" aria-label="Skill template for manual copying"></textarea>
+ </div>
 </div>
 <h3 id="getting-started">2. Choose what starts the investigation</h3>
 <div class="kit">
@@ -990,11 +1060,11 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
  <p><strong>Mayank Aggarwal</strong> · Senior Software Engineer at Microsoft</p>
  <p>I work on cloud resilience and distributed systems. I focus on building agentic engineering workflows that help teams design, develop, test and operate software.</p>
  <div class="actions">
-  <a href="https://www.linkedin.com/in/mayankagg9722">LinkedIn</a>
+  <a href="https://www.linkedin.com/in/mayankagg9722" rel="me">Follow me on LinkedIn</a>
   <a href="https://github.com/mayankagg9722">GitHub</a>
   <a href="https://mayankagg9722.github.io/" rel="author">Portfolio</a>
  </div>
- <small>Article updated <time datetime="2026-12-30">December 30, 2026</time></small>
+ <small>Article updated <time datetime="2026-12-31">December 31, 2026</time></small>
 </div>
 </section>
 </div>
@@ -1017,39 +1087,80 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 </dialog>
 
 <script>
-const copyLink = document.getElementById('copy-link');
-const copyStatus = document.getElementById('copy-status');
 const articleUrl = document.querySelector('link[rel="canonical"]').href;
-const linkedInShare = document.getElementById('linkedin-share');
-if (location.origin !== new URL(articleUrl).origin) {
-  const previewButton = document.createElement('button');
-  previewButton.type = 'button';
-  previewButton.className = linkedInShare.className;
-  previewButton.textContent = linkedInShare.textContent;
-  previewButton.addEventListener('click', () => {
-    copyStatus.textContent = 'LinkedIn can’t preview this local page. Once the article is live, open the public article to share it.';
-  });
-  linkedInShare.replaceWith(previewButton);
-} else {
-  linkedInShare.addEventListener('click', () => {
-    copyStatus.textContent = 'LinkedIn shows the article as a preview card. To include the URL in your post, use Copy link and paste it into LinkedIn.';
-  });
-}
-copyLink.hidden = false;
-copyLink.addEventListener('click', async () => {
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(articleUrl);
-      copyStatus.textContent = 'Article link copied.';
+const shareBar = document.querySelector('.intro .share-bar');
+document.querySelector('#reflections .fine').before(shareBar.cloneNode(true));
+for (const bar of document.querySelectorAll('.share-bar')) {
+  const status = bar.querySelector('.share-status');
+  const copy = bar.querySelector('.copy-link');
+  copy.hidden = false;
+  copy.addEventListener('click', async () => {
+    if (await copyText(articleUrl)) {
+      status.textContent = 'Article link copied.';
       return;
-    } catch (error) {
-      if (error.name !== 'NotAllowedError' && error.name !== 'SecurityError') throw error;
     }
+    status.textContent = 'Automatic copying is unavailable. Copy this link: ';
+    const address = document.createElement('span');
+    address.textContent = articleUrl;
+    status.append(address);
+  });
+  for (const link of bar.querySelectorAll('a')) {
+    const share = new URL(link.href);
+    share.searchParams.set('url', articleUrl);
+    if (link.classList.contains('twitter-share')) {
+      share.searchParams.set('text', document.getElementById('title').textContent);
+    }
+    link.href = share.href;
+    link.addEventListener('click', event => {
+      if (location.origin !== new URL(articleUrl).origin) {
+        event.preventDefault();
+        status.textContent = 'Open the published article to share it, or copy its link.';
+      } else {
+        status.textContent = link.classList.contains('linkedin-share')
+          ? 'To include the URL in your LinkedIn post text, copy and paste the link.' : '';
+      }
+    });
   }
-  copyStatus.textContent = 'Automatic copying is unavailable. Copy this link: ';
-  const address = document.createElement('span');
-  address.textContent = articleUrl;
-  copyStatus.append(address);
+}
+
+async function copyText(text) {
+  if (!navigator.clipboard?.writeText) return false;
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (error) {
+    if (error.name !== 'NotAllowedError' && error.name !== 'SecurityError') throw error;
+    return false;
+  }
+}
+
+const copySkill = document.getElementById('copy-skill');
+copySkill.hidden = false;
+copySkill.addEventListener('click', async () => {
+  const status = document.getElementById('skill-status');
+  const manual = copySkill.parentElement.querySelector('textarea');
+  manual.hidden = true;
+  status.textContent = 'Loading template…';
+  copySkill.disabled = true;
+  try {
+    const response = await fetch(document.getElementById('download-skill').href);
+    if (!response.ok) throw new Error(`Template request failed (${response.status})`);
+    const text = await response.text();
+    if (!text.startsWith('---')) throw new Error('Unexpected skill template format');
+    if (await copyText(text)) {
+      status.textContent = 'Skill template copied.';
+    } else {
+      status.textContent = 'Automatic copying is unavailable. Copy the selected template below.';
+      manual.value = text;
+      manual.hidden = false;
+      manual.select();
+    }
+  } catch (error) {
+    console.warn('Could not copy the skill template.', error);
+    status.textContent = 'Could not copy the template. Try the download link or retry later.';
+  } finally {
+    copySkill.disabled = false;
+  }
 });
 
 const viewer = document.getElementById('viewer');

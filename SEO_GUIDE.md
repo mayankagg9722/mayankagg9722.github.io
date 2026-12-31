@@ -20,9 +20,11 @@ The homepage includes three JSON-LD schemas:
 - **ProfessionalService Schema**: Services offered
 
 The [Azure SRE Agent article](public/articles/azure-sre-agent.html) includes static
-`BlogPosting` JSON-LD. Keep the headline aligned with the visible heading, the author URL
-with the portfolio, and the image URL with the Open Graph and X cards. The search title
-can be shorter than the visible headline.
+`BlogPosting` JSON-LD. Keep the headline aligned with the visible heading and the author URL
+with the portfolio. Use the simplified 1200 x 630 social image for Open Graph and X, and
+the 16:9, 4:3 and square artwork for search. The article and portfolio keep the full cover.
+Keep the static homepage article link in sync with the React card. List canonical pages,
+not section fragments, in the sitemap.
 
 ### 3. **Technical SEO**
 - ✅ `robots.txt` - Crawler instructions
@@ -57,12 +59,14 @@ can be shorter than the visible headline.
 - [ ] Keep the visible update date, `dateModified`, `article:modified_time` and the article's
   sitemap `lastmod` consistent with the latest substantive edit.
 - [ ] Verify all social media links in structured data
+- [ ] Verify that **Copy skill template** matches the [sample skill](public/articles/backup-investigation.md)
+  and that the [evaluation checklist](public/articles/incident-evaluation-checklist.md) downloads.
 - [ ] Test Open Graph tags using [Facebook Debugger](https://developers.facebook.com/tools/debug/)
 - [ ] Test Twitter Cards using [Twitter Card Validator](https://cards-dev.twitter.com/validator)
 - [ ] Validate structured data using [Google Rich Results Test](https://search.google.com/test/rich-results)
 
 ### Post-Deployment
-- [ ] Check that the public article and its cover image return HTTP 200. Use [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh any cached preview, then open **Share on LinkedIn** on the public article. Local previews do not open the composer. Use **Copy link** to include the URL in the post text.
+- [ ] Check that the public article and its cover image return HTTP 200. Use [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh any cached preview. Check LinkedIn, X (Twitter) and **Copy link** beside the byline and at the end of the article. Local previews do not open the composers.
 - [ ] Submit sitemap to Google Search Console: `https://search.google.com/search-console`
 - [ ] Submit sitemap to Bing Webmaster Tools: `https://www.bing.com/webmasters`
 - [ ] Verify robots.txt is accessible: `https://mayankagg9722.github.io/robots.txt`
@@ -166,6 +170,7 @@ Do not use this default where prior consent is required.
 - Both receive `article_scroll_50`, `article_scroll_90` and `article_scroll_100` once per
   page load when those depths are reached. A jump to an anchor can also reach a threshold;
   these are not proof of reading. `illustration_expand`, `copy_link_click`, `linkedin_share_click`,
+  `twitter_share_click`, `skill_copy_click`, `skill_download_click`, `checklist_download_click`,
   `resume_download_click` and `topmate_click` record interactions, not completed shares or downloads.
 - For a date range, open **Reports > Engagement > Pages and screens**. Select **Page path and screen class**
   to compare `/` and `/articles/azure-sre-agent.html`. **Active users** counts distinct active users;
