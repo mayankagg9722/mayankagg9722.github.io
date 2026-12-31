@@ -3,33 +3,14 @@
   const production = location.origin === 'https://mayankagg9722.github.io';
   const preferenceKey = 'portfolio-analytics';
   const settings = document.getElementById('analytics-settings');
-  let tagRequested = false;
-
-  const panel = document.createElement('section');
-  panel.className = 'analytics-choice';
-  panel.setAttribute('aria-label', 'Analytics preferences');
-  panel.innerHTML = `
-    <p role="status"></p>
-    <div class="analytics-buttons">
-      <button type="button" value="denied">Decline analytics</button>
-      <button type="button" value="granted">Allow analytics</button>
-    </div>
-    <button type="button" hidden>Dismiss</button>`;
-  const message = panel.querySelector('p');
-  const buttons = panel.querySelector('.analytics-buttons');
-  const dismiss = panel.lastElementChild;
-  if (!settings) {
-    panel.id = 'analytics-notice';
-    // Leave space for the site's floating controls as the notice wraps or closes.
-    new ResizeObserver(() => {
-      document.documentElement.style.setProperty('--analytics-notice-height', `${panel.offsetHeight}px`);
-    }).observe(panel);
-  }
-  (settings || document.body).append(panel);
+  const disableGoogle = `ga-disable-${measurementId}`;
+  let started = false;
+  let enabled = false;
 
   function loadAnalytics() {
-    tagRequested = true;
+    started = true;
     const page = new URL(location.origin + location.pathname);
+    const referrer = document.referrer.split(/[?#]/)[0];
     // Keep campaign attribution without sending section links or unrelated query parameters.
     for (const [key, value] of new URLSearchParams(location.search)) {
       if (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].includes(key)) {
@@ -42,17 +23,15 @@
       window.dataLayer.push(arguments);
     };
     window.gtag('consent', 'default', {
-      analytics_storage: 'denied',
       ad_storage: 'denied',
       ad_user_data: 'denied',
       ad_personalization: 'denied',
     });
-    window.gtag('consent', 'update', { analytics_storage: 'granted' });
     window.gtag('js', new Date());
     window.gtag('config', measurementId, {
       page_title: document.title,
       page_location: page.href,
-      page_referrer: document.referrer.split(/[?#]/)[0],
+      page_referrer: referrer,
       content_group: page.pathname.startsWith('/articles/') ? 'Articles' : 'Portfolio',
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
@@ -63,13 +42,54 @@
     tag.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
     tag.addEventListener('error', () => console.warn('Google Analytics could not load.'));
     document.head.appendChild(tag);
+
+    // Manual pageviews keep fragments and unrelated query parameters out of Umami too.
+    function sendUmami(name) {
+      if (!enabled || !window.umami) return;
+      window.umami.track(props => ({ ...props, url: page.href, referrer, name }));
+    }
+
+    const umami = document.createElement('script');
+    umami.defer = true;
+    umami.src = 'https://cloud.umami.is/script.js';
+    umami.dataset.websiteId = 'b9aa631c-6eaa-4a97-8aac-1998ec7921ce';
+    umami.dataset.autoTrack = 'false';
+    umami.addEventListener('load', () => sendUmami());
+    umami.addEventListener('error', () => console.warn('Umami Analytics could not load.'));
+    document.head.appendChild(umami);
+
+    function track(name) {
+      if (!enabled) return;
+      window.gtag('event', name);
+      sendUmami(name);
+    }
+
+    document.addEventListener('click', event => {
+      const target = event.target.closest('a, button');
+      if (!target) return;
+      if (target.matches('a[download]')) track('resume_download_click');
+      else if (target.matches('a[href^="https://topmate.io/"]')) track('topmate_click');
+      else if (target.id === 'linkedin-share') track('linkedin_share_click');
+      else if (target.id === 'copy-link') track('copy_link_click');
+      else if (target.matches('figure .expand')) track('illustration_expand');
+    });
+
+    if (page.pathname.startsWith('/articles/')) {
+      const milestones = [50, 90, 100];
+      window.addEventListener('scroll', () => {
+        const distance = document.documentElement.scrollHeight - innerHeight;
+        if (!enabled || distance <= 0) return;
+        const percent = Math.floor((scrollY + 1) * 100 / distance);
+        while (milestones.length && percent >= milestones[0]) {
+          track(`article_scroll_${milestones.shift()}`);
+        }
+      }, { passive: true });
+    }
   }
 
   function syncPreference(next) {
     let choice;
     try {
-      // A failed write must not leave a previous grant in place after withdrawal.
-      if (next === 'denied') localStorage.removeItem(preferenceKey);
       if (next) localStorage.setItem(preferenceKey, next);
       choice = localStorage.getItem(preferenceKey);
     } catch (error) {
@@ -77,38 +97,36 @@
       console.warn('Analytics disabled: browser storage is unavailable.', error);
     }
 
-    const allowed = choice === 'granted';
-    const declined = choice === 'denied';
+    // Only a missing preference or an explicit opt-in permits analytics.
+    const allowed = choice === null || choice === 'granted';
+    enabled = production && !settings && allowed;
     if (production) {
-      // Each open tab applies this flag to its own tag when the saved choice changes.
-      window[`ga-disable-${measurementId}`] = !allowed;
-      if (!allowed && (next === 'denied' || tagRequested)) {
+      window[disableGoogle] = !enabled;
+      if (!allowed && (next === 'denied' || started)) {
         for (const name of ['_ga', `_ga_${measurementId.slice(2)}`]) {
           document.cookie = `${name}=; Max-Age=0; Path=/`;
           document.cookie = `${name}=; Max-Age=0; Path=/; Domain=${location.hostname}`;
         }
       }
-      if (allowed && !settings && !tagRequested) loadAnalytics();
+      if (enabled && !started) loadAnalytics();
     }
 
-    panel.hidden = !settings && (allowed || declined);
-    buttons.hidden = choice === undefined;
-    dismiss.hidden = !!settings || !buttons.hidden;
-    if (buttons.hidden) {
-      message.textContent = 'Analytics is off. Your browser cannot store this choice. Clear site data to remove any earlier preference.';
-    } else if (settings) {
-      message.textContent = allowed ? 'You allowed analytics in this browser.'
-        : declined ? 'You declined analytics in this browser.' : 'Analytics is off by default.';
+    if (!settings) return;
+    const message = settings.querySelector('[role="status"]');
+    if (choice === undefined) {
+      message.textContent = 'This browser could not access your analytics preference. Your choice was not saved.';
     } else {
-      message.innerHTML = 'May I use Google Analytics cookies to count visits and see how readers find this site? <a href="/privacy.html">Privacy &amp; Analytics</a>';
+      message.textContent = allowed ? 'Analytics is on for this browser.' : 'Analytics is off for this browser.';
     }
     if (!production) message.append(' Preview only: analytics is off here.');
   }
 
-  for (const button of buttons.children) {
-    button.addEventListener('click', () => syncPreference(button.value));
+  if (settings) {
+    for (const button of settings.querySelectorAll('button')) {
+      button.addEventListener('click', () => syncPreference(button.value));
+    }
+    settings.hidden = false;
   }
-  dismiss.addEventListener('click', () => { panel.hidden = true; });
   window.addEventListener('storage', event => {
     if (event.key === preferenceKey || event.key === null) syncPreference();
   });

@@ -123,7 +123,7 @@ can be shorter than the visible headline.
 
 ### Recommended Tools
 1. **Google Search Console** - Monitor search performance
-2. **Google Analytics 4** - Compare visitors, views and engagement on the homepage and articles.
+2. **Google Analytics 4 and Umami** - Compare visitors, views and engagement on the homepage and articles.
 3. **Bing Webmaster Tools** - Bing search performance
 4. **PageSpeed Insights** - Performance monitoring
 5. **Lighthouse** - Overall site quality audit
@@ -141,30 +141,32 @@ can be shorter than the visible headline.
 1. After publication, check that the canonical article and cover image both return HTTP 200.
 2. In [Search Console](https://search.google.com/search-console), use the verified
    `https://mayankagg9722.github.io/` property. If verification is needed, use Google's
-   HTML file or meta tag method rather than relying on the opt-in analytics script.
+   HTML file or meta tag method rather than relying on the analytics script.
 3. Submit `https://mayankagg9722.github.io/sitemap.xml`. Inspect the article's canonical
    URL with **URL Inspection**, test the live page and request indexing if needed.
 4. In **Performance > Search results**, filter by the exact article URL. Compare clicks,
    impressions, click-through rate, average position and queries over time. These metrics
    describe Google Search, not LinkedIn referrals or total site traffic.
 
-### Google Analytics 4
+### Google Analytics 4 and Umami
 
-The homepage and articles share an optional [analytics prompt](public/analytics.js).
-The Google tag loads only on `https://mayankagg9722.github.io` after **Allow analytics**.
-Local previews show the controls but send no analytics. The [privacy page](public/privacy.html)
-never loads the Google tag. Reports cover consenting visitors whose browsers allow the tag,
-not everyone who visited.
+The homepage and articles use [one shared loader](public/analytics.js) on
+`https://mayankagg9722.github.io`. GA4 (with cookies) and Umami Cloud (cookieless) are on
+by default without a banner. Neither runs in previews or on the [privacy page](public/privacy.html).
+Do not use this default where prior consent is required.
 
-- **Privacy & Analytics** in either footer lets visitors change their browser's saved choice.
-  **Decline analytics** disables collection and clears the site's GA4 cookies. If local storage
-  is unavailable, analytics stays off.
-- On each new HTML article, include `<link rel="stylesheet" href="/privacy.css">` and
-  `<script defer src="/analytics.js"></script>` once in the `<head>`. Link the footer to
-  `/privacy.html`. The tag sends the initial page view automatically; don't add a second tracker.
-
-- After deploying, allow analytics in a test browser and check **Reports > Realtime** in
-  [Google Analytics](https://analytics.google.com/).
+- **Privacy & Analytics** in either footer opens the shared opt-out. **Turn off both**
+  clears this site's GA4 cookies and disables collection across open tabs. Prior declines
+  are honored. Clearing site data restores the default; unreadable preferences disable tracking.
+- Include `<script defer src="/analytics.js"></script>` once in each article's `<head>`
+  and link the footer to `/privacy.html`. Do not embed additional vendor tags.
+- Verify **Reports > Realtime** in [Google Analytics](https://analytics.google.com/) and
+  [Umami Cloud](https://cloud.umami.is/). Compare the reports separately, not as a sum.
+  Opt-outs, browser blocking and different visitor definitions affect counts.
+- Both receive `article_scroll_50`, `article_scroll_90` and `article_scroll_100` once per
+  page load when those depths are reached. A jump to an anchor can also reach a threshold;
+  these are not proof of reading. `illustration_expand`, `copy_link_click`, `linkedin_share_click`,
+  `resume_download_click` and `topmate_click` record interactions, not completed shares or downloads.
 - For a date range, open **Reports > Engagement > Pages and screens**. Select **Page path and screen class**
   to compare `/` and `/articles/azure-sre-agent.html`. **Active users** counts distinct active users;
   **Views** includes repeat visits. Use the report total for the whole site, not the sum of page users.

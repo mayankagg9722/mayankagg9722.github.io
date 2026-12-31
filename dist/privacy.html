@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Privacy &amp; Analytics | Mayank Aggarwal</title>
-    <meta name="description" content="Learn how Mayank Aggarwal's portfolio and articles use Google Analytics and change your analytics preference.">
+    <meta name="description" content="Learn how Mayank Aggarwal's portfolio and articles use Google Analytics and Umami, or turn off both services in this browser.">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="stylesheet" href="/privacy.css">
     <script defer src="/analytics.js"></script>
@@ -13,16 +13,28 @@
     <main>
       <a href="/">Mayank Aggarwal</a> &middot; <a href="/#articles">Articles</a>
       <h1>Privacy &amp; Analytics</h1>
-      <p>I use Google Analytics 4 to understand which pages people read and how they find my portfolio and articles. You can use the whole site without it. Analytics only loads if you allow it, and never on this privacy page.</p>
+      <p>I use Google Analytics 4 and Umami Cloud to understand how people find and use my portfolio and articles. Both are on by default unless you previously declined analytics. Neither runs on this privacy page.</p>
 
-      <div id="analytics-settings"></div>
+      <section id="analytics-settings" class="analytics-choice" aria-label="Analytics preferences" hidden>
+        <p role="status"></p>
+        <div class="analytics-buttons">
+          <button type="button" value="denied">Turn off both</button>
+          <button type="button" value="granted">Turn on both</button>
+        </div>
+      </section>
       <noscript><p>JavaScript is off, so analytics is off. Enable JavaScript to change a saved preference.</p></noscript>
-      <p>This site saves your choice in your browser's local storage until you change it or clear site data. You can return here from <strong>Privacy &amp; Analytics</strong> in either footer. Choosing <strong>Decline analytics</strong> stops future collection in this browser and removes this site's Analytics cookies. It does not delete data already sent to Google.</p>
+      <p><strong>Turn off both</strong> stops future analytics collection in this browser and removes this site's Google Analytics cookies. It does not delete data already sent to Google or Umami. You can still use the entire site.</p>
+      <p>Your choice stays in this browser's local storage. Clearing site data resets analytics to on by default. Use <strong>Privacy &amp; Analytics</strong> in either footer to change your choice. If the site cannot read your preference, it does not load analytics.</p>
 
-      <h2>If you allow analytics</h2>
-      <p>Google receives information about your visit, including the page title and path, referring page, campaign tags, browser, device and interactions such as scrolling. Google can use your IP address to estimate your general location. This site disables Google signals and advertising personalization.</p>
+      <h2>What the services receive</h2>
+      <p>Both services receive page views, page titles and paths, referring pages, campaign tags, browser and device information. They can use your IP address to estimate your general location. I also measure article scroll depth, illustration views and clicks on copy, LinkedIn share, resume download and Topmate links.</p>
+      <h2>Google Analytics 4</h2>
+      <p>This site disables Google signals and advertising personalization.</p>
       <p>Google Analytics uses first-party cookies (<code>_ga</code> and <code>_ga_&hellip;</code>) with identifiers to distinguish browsers and group visits into sessions. The <a href="https://support.google.com/analytics/answer/11397207?hl=en">default cookie lifetime</a> is two years, but browsers may shorten it.</p>
       <p>Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a> and <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
+
+      <h2>Umami Cloud</h2>
+      <p>Umami does not use analytics cookies. It processes your IP address and browser information with the site ID and a rotating value to estimate distinct visitors. It does not store your IP address in the analytics session record. See <a href="https://docs.umami.is/docs/metric-definitions">how Umami counts visits</a> and <a href="https://umami.is/privacy">Umami's Privacy Policy</a>.</p>
 
       <h2>Hosting and fonts</h2>
       <p>Regardless of your analytics choice, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> logs IP addresses for security. The homepage also requests fonts from Google Fonts, which receives your IP address to deliver the files.</p>
