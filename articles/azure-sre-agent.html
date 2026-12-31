@@ -5,7 +5,6 @@
 <meta name="description" content="Learn how we used Azure SRE Agent to automate incident investigations, help support engineers and share troubleshooting expertise across services.">
 <meta name="robots" content="max-image-preview:large">
 <title>Azure SRE Agent: Automating Incident Investigation | Mayank Aggarwal</title>
-<link rel="stylesheet" href="/privacy.css">
 <script defer src="/analytics.js"></script>
 <meta name="author" content="Mayank Aggarwal">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -89,7 +88,7 @@ figure svg{display:block;width:100%;height:auto}
 #copy-status:not(:empty){display:block;margin-top:8px;font-size:14px;overflow-wrap:anywhere}
 #copy-status span{user-select:all}
 .layout{display:grid;grid-template-columns:clamp(218px,21vw,246px) minmax(0,740px);gap:32px;margin-top:42px;align-items:start}
-aside{position:sticky;top:96px;max-height:calc(100vh - 112px - var(--analytics-notice-height,0px));overflow:auto;font-size:14px}
+aside{position:sticky;top:96px;max-height:calc(100vh - 112px);overflow:auto;font-size:14px}
 aside nav{display:block}
 aside a{display:block;padding:6px 8px 6px 12px;border-left:2px solid var(--rule);color:var(--muted);font-weight:400}
 aside details a{margin-left:10px}
@@ -238,7 +237,6 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
  .layout{display:block;margin-top:30px}
  aside{position:static;max-height:none;margin-bottom:24px;overflow:visible}
  body:has(aside.enhanced) .hero{margin-top:64px}
- body:has(#contents-toggle[aria-expanded="true"]) #analytics-notice{visibility:hidden}
  aside.enhanced{position:fixed;top:65px;left:0;right:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--rule)}
  aside.enhanced .eyebrow{display:none}
  .enhanced #contents-toggle{display:flex;width:100%;align-items:center;gap:10px;border:0;padding:12px 4.5%;font-size:15px}
