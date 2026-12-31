@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en" data-theme="light"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Learn how we used Azure SRE Agent to automate incident investigations, help support engineers and share troubleshooting expertise across services.">
@@ -57,8 +57,34 @@
   }
 }
 </script>
+<script>
+try {
+  if (localStorage.getItem('article-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+} catch (error) {
+  if (error.name !== 'SecurityError') throw error;
+  console.warn('The saved article theme is unavailable. Using light mode.');
+}
+</script>
 <style>
 :root{--ink:#102f35;--muted:#496467;--teal:#006c63;--paper:#faf9f5;--rule:#ccd8d3;--mint:#e0f1e9;--sans:"Segoe UI",system-ui,sans-serif;--mono:Consolas,"Courier New",monospace}
+@media screen{
+ :root[data-theme="dark"]{
+  color-scheme:dark;--ink:#f3f7f5;--muted:#a8bbbf;--teal:#73dfbb;--paper:#0b1418;--rule:#34494f;--mint:#153b36;
+  --surface:#111f23;--prose:#d8e5e2;--tint:#142e30;--panel:#10353c;--action:#086b60;--control:#587579;
+ }
+ [data-theme="dark"] .brand path{stroke:var(--teal)}
+ [data-theme="dark"] .miss{background:#522c25;color:#ffb9a4}
+ [data-theme="dark"] .share-row .twitter-share{background-color:#304047}
+ [data-theme="dark"] .chart-paper{fill:var(--surface)}
+ [data-theme="dark"] .chart-ink{fill:var(--ink)}
+ [data-theme="dark"] .chart-muted{fill:var(--muted)}
+ [data-theme="dark"] .chart-accent{fill:var(--teal)}
+ [data-theme="dark"] .chart-warning{fill:#ffcf91}
+ [data-theme="dark"] .chart-error{fill:#ffab93}
+ [data-theme="dark"] .chart-highlight{fill:var(--mint)}
+ [data-theme="dark"] .chart-warm{fill:#604321}
+ [data-theme="dark"] .chart-peak{fill:#863e2b}
+}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink)}
 article [id]{scroll-margin-top:84px}
@@ -66,9 +92,9 @@ body,h1,h2,h3,p,figure,blockquote{margin:0}
 body{font:16px/1.55 var(--sans)}
 a{color:var(--teal);text-underline-offset:4px}
 button,a{touch-action:manipulation}
-button{font:600 14px var(--sans);padding:10px 15px;border:1px solid #b6cac3;border-radius:8px;background:transparent;color:var(--teal);cursor:pointer}
+button{font:600 14px var(--sans);padding:10px 15px;border:1px solid var(--control,#b6cac3);border-radius:8px;background:transparent;color:var(--teal);cursor:pointer}
 button:hover{background:var(--mint)}
-.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary{background:var(--action,var(--teal));color:white;border-color:var(--action,var(--teal))}
 .primary:hover{background:#064940}
 :focus-visible{outline:3px solid #d67732;outline-offset:4px}
 .wrap{width:min(1160px,92%);margin:auto}
@@ -76,6 +102,10 @@ button:hover{background:var(--mint)}
 .line,.tools,.caption{justify-content:space-between}
 header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
 header .line{min-height:64px}
+header nav{gap:12px}
+#theme-toggle{width:44px;height:44px;padding:0;border:0;border-radius:50%;color:var(--ink)}
+#theme-toggle svg{display:block;margin:auto}
+[data-theme="light"] #theme-toggle .sun,[data-theme="dark"] #theme-toggle .moon{display:none}
 #reading-progress{position:absolute;left:0;bottom:-2px;width:100%;height:3px;transform-origin:left;background:var(--teal);transform:scaleX(0)}
 .brand{font-weight:700;letter-spacing:-.02em}
 nav{display:flex;gap:25px;align-items:center}
@@ -105,7 +135,7 @@ figure svg{display:block;width:100%;height:auto}
 .share-row :is(a,button){display:grid;place-items:center;width:44px;height:44px;padding:0;border:5px solid transparent;border-radius:50%;background:var(--mint) padding-box;color:var(--teal);outline-offset:-2px}
 .share-row .linkedin-share{background-color:#0a66c2;color:white}
 .share-row .twitter-share{background-color:#14191c;color:white}
-.share-row :is(a,button):hover{background-color:var(--teal);color:white}
+.share-row :is(a,button):hover{background-color:var(--action,var(--teal));color:white}
 .share-row button[hidden]{display:none}
 .share-row svg{width:17px;height:17px;fill:currentColor}
 .share-status:not(:empty){display:block;max-width:36ch;margin-top:4px;overflow-wrap:anywhere}
@@ -127,7 +157,7 @@ aside .number{font:600 12px var(--mono);color:var(--teal)}
 aside .eyebrow{margin-bottom:9px;display:block}
 aside a[aria-current]{color:var(--teal);border-color:var(--teal);font-weight:700;background:var(--mint)}
 aside :focus-visible{outline-offset:-3px}
-.story{font:20px/1.68 Georgia,"Times New Roman",serif;color:#233b3e;min-width:0}
+.story{font:20px/1.68 Georgia,"Times New Roman",serif;color:var(--prose,#233b3e);min-width:0}
 p{margin-bottom:1.05em}
 h1,h2,h3{font-family:var(--sans);color:var(--ink);text-wrap:balance}
 h1{font-size:clamp(33px,5vw,58px);letter-spacing:-.045em;line-height:1.1}
@@ -140,12 +170,12 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:30px 0 12px}
 .story section section>h3{font-size:clamp(24px,3vw,29px);margin-bottom:16px}
 .story h4{font:700 21px/1.3 var(--sans);letter-spacing:-.02em;margin:28px 0 12px}
 .story .note h4,.story .kit h4{margin-top:0}
-#scale{container-type:inline-size;overflow:hidden;border:1px solid var(--rule);border-radius:18px;background:white;font:15px/1.45 var(--sans);break-inside:avoid}
+#scale{container-type:inline-size;overflow:hidden;border:1px solid var(--rule);border-radius:18px;background:var(--surface,white);font:15px/1.45 var(--sans);break-inside:avoid}
 #scale>div{padding:20px 24px}
 #scale h3,#scale h4{margin:0}
 #scale h3{color:white;font-size:clamp(24px,3vw,29px)}
 #scale .period{display:block;margin:4px 0 0;color:var(--muted);font-size:14px}
-.scale-overview{background:var(--ink);color:#f5fcfa}
+.scale-overview{background:var(--panel,var(--ink));color:#f5fcfa}
 .metrics{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:16px 0 0}
 .metrics div{display:flex;flex-direction:column;gap:5px;padding-right:18px}
 .metrics div+div{border-left:1px solid var(--rule);padding-left:20px}
@@ -164,8 +194,8 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:30px 0 12px}
  .metrics dt{font-size:14px}
 }
 .feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 34px}
-.feature-grid a{display:grid;grid-template-columns:1fr auto;gap:10px;padding:20px;border:1px solid var(--rule);border-radius:14px;background:#fff;color:var(--ink);font:16px/1.45 var(--sans);text-decoration:none}
-.feature-grid a:hover,.feature-grid a:focus-visible{border-color:var(--teal);background:#edf7f1}
+.feature-grid a{display:grid;grid-template-columns:1fr auto;gap:10px;padding:20px;border:1px solid var(--rule);border-radius:14px;background:var(--surface,#fff);color:var(--ink);font:16px/1.45 var(--sans);text-decoration:none}
+.feature-grid a:hover,.feature-grid a:focus-visible{border-color:var(--teal);background:var(--tint,#edf7f1)}
 .feature-grid svg{width:29px;height:29px;fill:none;stroke:var(--teal);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .feature-grid a::after{content:"↓";grid-area:1/2;color:var(--teal);font-size:20px}
 .feature-grid strong,.feature-grid span{grid-column:1/-1}
@@ -179,7 +209,7 @@ h3{font-size:22px;letter-spacing:-.02em;line-height:1.25;margin:30px 0 12px}
 .hero .expand{position:absolute;right:6px;bottom:6px}
 .caption .expand{align-self:center;flex-shrink:0}
 .expand::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid #ffffff70;background:#072831cc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5'/%3E%3C/svg%3E") center/18px no-repeat}
-.expand:hover::after,.expand:focus-visible::after{background-color:var(--teal);border-color:white}
+.expand:hover::after,.expand:focus-visible::after{background-color:var(--action,var(--teal));border-color:white}
 figure:has(.expand) :is(svg,.compact){cursor:zoom-in}
 .compact{display:none}
 @media screen{
@@ -198,7 +228,7 @@ figure:has(.expand) :is(svg,.compact){cursor:zoom-in}
   .compact table{border-spacing:4px;text-align:center;table-layout:fixed;width:100%}
   .compact th{font-size:14px;font-weight:600}
   .compact td{background:#17464c;border-radius:6px;padding:7px 0}
-  .compact td.peak{color:var(--ink);background:#ffcf91;font-weight:700}
+  .compact td.peak{color:#102f35;background:#ffcf91;font-weight:700}
  }
 }
 html:has(#viewer[open]){overflow:hidden}
@@ -215,10 +245,10 @@ html:has(#viewer[open]){overflow:hidden}
 .caption b{margin-right:7px}
 blockquote{padding:6px 0 6px 24px;border-left:4px solid #128779;margin:28px 0;font-size:1.13em;line-height:1.48;color:var(--ink)}
 blockquote p:last-child,.note p:last-child,.kit p:last-child{margin-bottom:0}
-.note,.kit{padding:24px 28px;border-radius:12px;margin:28px 0;background:#e6f2ed;font:17px/1.6 var(--sans)}
+.note,.kit{padding:24px 28px;border-radius:12px;margin:28px 0;background:var(--tint,#e6f2ed);font:17px/1.6 var(--sans)}
 .note h3,.kit h3{margin-top:0}
 .note .eyebrow{margin-bottom:10px;display:block}
-.kit{border:1px solid var(--rule);background:white}
+.kit{border:1px solid var(--rule);background:var(--surface,white)}
 .kit .tools{margin-bottom:14px}
 .kit dl{margin:0}
 .kit dt{font-weight:700;color:var(--teal);margin-top:14px}
@@ -229,12 +259,12 @@ blockquote p:last-child,.note p:last-child,.kit p:last-child{margin-bottom:0}
 .resources a::before{content:"↓";font-size:20px}
 .resources [role=status]:not(:empty){flex-basis:100%;color:var(--muted);font-size:15px}
 .resources textarea{width:100%;font:14px/1.5 var(--mono);padding:10px;border:1px solid var(--rule);border-radius:8px}
-.workflow{width:100%;table-layout:fixed;border-spacing:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:#fff;font:16px/1.45 var(--sans);margin:18px 0 28px}
+.workflow{width:100%;table-layout:fixed;border-spacing:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--surface,#fff);font:16px/1.45 var(--sans);margin:18px 0 28px}
 .workflow th,.workflow td{padding:12px 16px;text-align:left;vertical-align:top}
-.workflow th{background:var(--ink);color:white}
-.workflow th+th{background:var(--teal)}
+.workflow th{background:var(--panel,var(--ink));color:white}
+.workflow th+th{background:var(--action,var(--teal))}
 .workflow td{border-top:1px solid var(--rule)}
-.workflow td+td{background:#edf7f1;border-left:1px solid var(--rule)}
+.workflow td+td{background:var(--tint,#edf7f1);border-left:1px solid var(--rule)}
 .workflow tfoot td{text-align:center;font-weight:700;background:var(--mint)}
 .rows dl>div{display:grid;grid-template-columns:minmax(100px,26%) 1fr;gap:12px;padding:11px 0}
 .rows dl>div+div{border-top:1px solid var(--rule)}
@@ -264,7 +294,7 @@ li::marker{font:bold 16px var(--sans);color:var(--teal)}
 #share h2{margin:0}
 #post{font:18px/1.55 var(--sans);margin:27px 0}
 footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);font-size:14px}
-#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:white;padding:12px 18px;border-radius:8px;max-width:92%;width:max-content;font:15px var(--sans)}
+#notice:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:10;background:var(--panel,var(--ink));color:white;padding:12px 18px;border-radius:8px;max-width:92%;width:max-content;font:15px var(--sans)}
 @media(max-width:767px){
  .story [id]{scroll-margin-top:124px}
  .layout{display:block;margin-top:30px}
@@ -300,7 +330,7 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
  .feature-grid strong,.feature-grid span{grid-column:2}
  .feature-grid a::after{grid-area:1/3}
 }
-@media(max-width:360px){.brand svg{display:none}header .line{padding:8px 0}nav{gap:9px}}
+@media(max-width:360px){.brand svg{display:none}header nav{gap:4px}nav{gap:9px}}
 @media screen and (max-height:600px) and (max-width:600px){
  .hero{aspect-ratio:2.3}
  .hero svg{width:140%}
@@ -324,7 +354,15 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <body>
 <header><div class="wrap line">
  <div class="brand"><svg width="36" height="26" viewBox="0 0 36 26" aria-hidden="true"><path d="M1 14H8L12 5L17 22L22 9L26 14H35" fill="none" stroke="#00776b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><circle cx="30" cy="5" r="3.5" fill="#df804b"></circle></svg>Mayank Aggarwal</div>
- <nav aria-label="Portfolio"><a href="/#articles">← Articles</a></nav>
+ <nav aria-label="Portfolio">
+  <a href="/#articles">← Articles</a>
+  <button id="theme-toggle" type="button" hidden>
+   <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="moon" d="M20.9 13.3A9 9 0 0 1 10.7 3.1a7 7 0 0 0 10.2 10.2Z"/>
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g>
+   </svg>
+  </button>
+ </nav>
 </div><div id="reading-progress" aria-hidden="true"></div></header>
 <main class="wrap">
 <article id="article">
@@ -622,18 +660,18 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <figure>
 <div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="outcomes" viewBox="0 0 760 486" role="img" aria-labelledby="outcomeDesc" font-family="Segoe UI,Arial,sans-serif">
  <title id="outcomeDesc">At 02:20, Files has a new recovery point after a retry. Payroll failed and its newest recovery point is two nights old. Orders is running and its latest recovery point is from last night.</title>
- <rect width="760" height="486" fill="#fffefa"/>
- <text x="30" y="43" fill="#006c63" font-family="Consolas,monospace" font-size="18" letter-spacing="1.6">SAMPLE BACKUP RUN  /  02:20</text>
- <text x="30" y="92" fill="#12343a" font-size="30" font-weight="700">Same snapshot timeout, three outcomes</text>
- <g font-size="20" fill="#496467"><text x="32" y="151">Server</text><text x="196" y="151">Tonight’s job</text><text x="473" y="151">Latest recovery point</text></g>
+ <rect width="760" height="486" class="chart-paper" fill="#fffefa"/>
+ <text x="30" y="43" class="chart-accent" fill="#006c63" font-family="Consolas,monospace" font-size="18" letter-spacing="1.6">SAMPLE BACKUP RUN  /  02:20</text>
+ <text x="30" y="92" class="chart-ink" fill="#12343a" font-size="30" font-weight="700">Same snapshot timeout, three outcomes</text>
+ <g font-size="20" class="chart-muted" fill="#496467"><text x="32" y="151">Server</text><text x="196" y="151">Tonight’s job</text><text x="473" y="151">Latest recovery point</text></g>
  <path d="M30 169H730M30 243H730M30 317H730" stroke="#ccd8d3" stroke-width="2"/>
- <g fill="#12343a" font-size="24">
+ <g class="chart-ink" fill="#12343a" font-size="24">
   <g font-weight="700"><text x="32" y="215">Files</text><text x="32" y="289">Payroll</text><text x="32" y="363">Orders</text></g>
-  <text x="196" y="215" fill="#006c63">Succeeded on retry</text><text x="196" y="289" fill="#a03520">Failed after retries</text><text x="196" y="363" fill="#855506">Still running</text>
+  <text x="196" y="215" class="chart-accent" fill="#006c63">Succeeded on retry</text><text x="196" y="289" class="chart-error" fill="#a03520">Failed after retries</text><text x="196" y="363" class="chart-warning" fill="#855506">Still running</text>
   <text x="473" y="215">Tonight</text><text x="473" y="289">Two nights ago</text><text x="473" y="363">Last night</text>
  </g>
- <rect x="30" y="396" width="700" height="65" rx="12" fill="#e1f1ea"/>
- <text x="380" y="437" text-anchor="middle" fill="#12343a" font-weight="700" font-size="24">Investigate Payroll first. Follow up on Orders.</text>
+ <rect x="30" y="396" width="700" height="65" rx="12" class="chart-highlight" fill="#e1f1ea"/>
+ <text x="380" y="437" text-anchor="middle" class="chart-ink" fill="#12343a" font-weight="700" font-size="24">Investigate Payroll first. Follow up on Orders.</text>
 </svg></div>
 <div class="compact">
  <strong>02:20 · Three snapshot timeouts</strong>
@@ -720,17 +758,17 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <figure>
 <div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="fleet-trend" viewBox="0 0 760 448" role="img" aria-labelledby="fleetDesc" font-family="Segoe UI,Arial,sans-serif">
  <title id="fleetDesc">Sample data: failed backups per 100 completed jobs. Region A goes from 1 to 12 to 3. Region B stays at 1, and Region C stays at 2. Region A improves but remains above its earlier level.</title>
- <rect width="760" height="448" fill="#fffefa"/>
- <text x="30" y="42" font-size="18" font-family="Consolas,monospace" letter-spacing="1.5" fill="#006c63">SAMPLE DATA  /  REGIONAL COMPARISON</text>
- <text x="30" y="92" font-size="29" font-weight="700" fill="#12343a">Failed backups per 100 completed jobs</text>
- <g text-anchor="middle" font-size="21" fill="#496467"><text x="255" y="148">Earlier</text><text x="443" y="148">Alert window</text><text x="631" y="148">After mitigation</text></g>
- <g fill="#e6f2ed">
-  <rect x="167" y="169" width="176" height="73" rx="9"/><rect x="355" y="169" width="176" height="73" rx="9" fill="#f9c9b6"/><rect x="543" y="169" width="176" height="73" rx="9" fill="#f9e7c4"/>
+ <rect width="760" height="448" class="chart-paper" fill="#fffefa"/>
+ <text x="30" y="42" font-size="18" font-family="Consolas,monospace" letter-spacing="1.5" class="chart-accent" fill="#006c63">SAMPLE DATA  /  REGIONAL COMPARISON</text>
+ <text x="30" y="92" font-size="29" font-weight="700" class="chart-ink" fill="#12343a">Failed backups per 100 completed jobs</text>
+ <g text-anchor="middle" font-size="21" class="chart-muted" fill="#496467"><text x="255" y="148">Earlier</text><text x="443" y="148">Alert window</text><text x="631" y="148">After mitigation</text></g>
+ <g class="chart-highlight" fill="#e6f2ed">
+  <rect x="167" y="169" width="176" height="73" rx="9"/><rect x="355" y="169" width="176" height="73" rx="9" class="chart-peak" fill="#f9c9b6"/><rect x="543" y="169" width="176" height="73" rx="9" class="chart-warm" fill="#f9e7c4"/>
   <rect x="167" y="252" width="176" height="73" rx="9"/><rect x="355" y="252" width="176" height="73" rx="9"/><rect x="543" y="252" width="176" height="73" rx="9"/>
   <rect x="167" y="335" width="176" height="73" rx="9"/><rect x="355" y="335" width="176" height="73" rx="9"/><rect x="543" y="335" width="176" height="73" rx="9"/>
  </g>
- <g fill="#12343a" font-weight="600" font-size="23"><text x="30" y="214">Region A</text><text x="30" y="297">Region B</text><text x="30" y="380">Region C</text></g>
- <g text-anchor="middle" font-weight="700" font-size="30" fill="#12343a">
+ <g class="chart-ink" fill="#12343a" font-weight="600" font-size="23"><text x="30" y="214">Region A</text><text x="30" y="297">Region B</text><text x="30" y="380">Region C</text></g>
+ <g text-anchor="middle" font-weight="700" font-size="30" class="chart-ink" fill="#12343a">
   <text x="255" y="216">1</text><text x="443" y="216">12</text><text x="631" y="216">3</text>
   <text x="255" y="299">1</text><text x="443" y="299">1</text><text x="631" y="299">1</text>
   <text x="255" y="382">2</text><text x="443" y="382">2</text><text x="631" y="382">2</text>
@@ -797,16 +835,16 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <figure>
 <div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="comparison" viewBox="0 0 760 398" role="img" aria-labelledby="compareDesc" font-family="Segoe UI,Arial,sans-serif">
  <title id="compareDesc">Payroll’s latest recovery point is two nights old. Last night’s job failed before requesting a snapshot. Tonight’s job failed after snapshot timeouts.</title>
- <rect width="760" height="398" fill="#fffefa"/>
- <text x="32" y="44" fill="#006c63" font-family="Consolas,monospace" font-size="18" letter-spacing="1.6">EXAMPLE  /  PAYROLL</text>
- <text x="32" y="94" fill="#12343a" font-size="30" font-weight="700">When did the gap in protection start?</text>
+ <rect width="760" height="398" class="chart-paper" fill="#fffefa"/>
+ <text x="32" y="44" class="chart-accent" fill="#006c63" font-family="Consolas,monospace" font-size="18" letter-spacing="1.6">EXAMPLE  /  PAYROLL</text>
+ <text x="32" y="94" class="chart-ink" fill="#12343a" font-size="30" font-weight="700">When did the gap in protection start?</text>
  <path d="M59 149V337" stroke="#b1c7c1" stroke-width="4"/>
  <circle cx="59" cy="149" r="19" fill="#00766a"/>
  <path d="M50 149l6 6 12-14" stroke="white" fill="none" stroke-width="3"/>
  <g fill="#b7442c"><circle cx="59" cy="243" r="19"/><circle cx="59" cy="337" r="19"/></g>
  <path d="M52 236l14 14m0-14-14 14M52 330l14 14m0-14-14 14" stroke="white" stroke-width="3"/>
- <g font-size="23" font-weight="700" fill="#12343a"><text x="100" y="157">Two nights ago</text><text x="100" y="251">Last night</text><text x="100" y="345">Tonight</text></g>
- <g font-size="23" fill="#29494a"><text x="302" y="157">Recovery point created</text><text x="302" y="251">Failed before the snapshot request</text><text x="302" y="345">Failed after snapshot timeouts</text></g>
+ <g font-size="23" font-weight="700" class="chart-ink" fill="#12343a"><text x="100" y="157">Two nights ago</text><text x="100" y="251">Last night</text><text x="100" y="345">Tonight</text></g>
+ <g font-size="23" class="chart-muted" fill="#29494a"><text x="302" y="157">Recovery point created</text><text x="302" y="251">Failed before the snapshot request</text><text x="302" y="345">Failed after snapshot timeouts</text></g>
 </svg></div>
 <div class="compact flow">
  <div><b>Two nights ago</b>Payroll’s last successful backup</div>
@@ -864,14 +902,14 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 <div class="art"><svg xmlns="http://www.w3.org/2000/svg" id="eval-paths" viewBox="0 0 760 574" role="img" aria-labelledby="evalTitle evalDesc" font-family="Segoe UI,Arial,sans-serif">
  <title id="evalTitle">Two ways to evaluate the same incident</title>
  <desc id="evalDesc">In this example, the Orders backup is still running at the 02:20 cutoff. Its 02:35 completion is hidden from the replay investigator. A retrospective checks the original answer; a blind replay produces a fresh answer. Only the evaluator compares both with what engineers later established.</desc>
- <rect width="760" height="574" fill="#fffefa"/>
- <text x="30" y="43" font-size="18" font-family="Consolas,monospace" letter-spacing="1.6" fill="#006c63">ORDERS BACKUP  /  SAMPLE TIMELINE</text>
- <rect x="30" y="65" width="350" height="119" rx="12" fill="#e1f1ea"/>
- <rect x="380" y="65" width="350" height="119" rx="12" fill="#f7e9d6"/>
- <g text-anchor="middle" fill="#12343a">
+ <rect width="760" height="574" class="chart-paper" fill="#fffefa"/>
+ <text x="30" y="43" font-size="18" font-family="Consolas,monospace" letter-spacing="1.6" class="chart-accent" fill="#006c63">ORDERS BACKUP  /  SAMPLE TIMELINE</text>
+ <rect x="30" y="65" width="350" height="119" rx="12" class="chart-highlight" fill="#e1f1ea"/>
+ <rect x="380" y="65" width="350" height="119" rx="12" class="chart-warm" fill="#f7e9d6"/>
+ <g text-anchor="middle" class="chart-ink" fill="#12343a">
   <g font-size="26" font-weight="700"><text x="205" y="105">02:20 · Cutoff</text><text x="555" y="105">02:35 · Later</text></g>
   <g font-size="22"><text x="205" y="139">Backup still running</text><text x="555" y="139">New recovery point</text></g>
-  <g font-size="18"><text x="205" y="166" fill="#006c63">Visible to the investigator</text><text x="555" y="166" fill="#834819">Hidden during replay</text></g>
+  <g font-size="18"><text x="205" y="166" class="chart-accent" fill="#006c63">Visible to the investigator</text><text x="555" y="166" class="chart-warning" fill="#834819">Hidden during replay</text></g>
  </g>
  <path d="M380 56V195" stroke="#94521d" stroke-dasharray="6 5" stroke-width="3"/>
  <g fill="#0b3038"><rect x="30" y="221" width="338" height="158" rx="14"/><rect x="392" y="221" width="338" height="158" rx="14"/></g>
@@ -880,8 +918,8 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
   <g font-size="22"><text x="199" y="306">Read the answer sent</text><text x="199" y="336">during the incident.</text><text x="561" y="306">Run today’s agent on</text><text x="561" y="336">the earlier evidence.</text></g>
  </g>
  <path d="M199 379v51m-9-10 9 10 9-10M561 379v51m-9-10 9 10 9-10" stroke="#007568" stroke-width="3" fill="none" stroke-linejoin="round"/>
- <rect x="30" y="440" width="700" height="105" rx="14" fill="#e1f1ea"/>
- <g text-anchor="middle" fill="#12343a"><text x="380" y="482" font-size="24" font-weight="700">Compare each answer with the engineers’ findings</text><text x="380" y="519" font-size="21">Cause · Classification · Owner · Mitigation · Evidence</text></g>
+ <rect x="30" y="440" width="700" height="105" rx="14" class="chart-highlight" fill="#e1f1ea"/>
+ <g text-anchor="middle" class="chart-ink" fill="#12343a"><text x="380" y="482" font-size="24" font-weight="700">Compare each answer with the engineers’ findings</text><text x="380" y="519" font-size="21">Cause · Classification · Owner · Mitigation · Evidence</text></g>
 </svg></div>
 <div class="compact">
  <div class="highlight"><b>02:20 · Orders still running</b>Retrospective: read the original answer. Blind replay: give today’s agent only the evidence available by 02:20.</div>
@@ -1088,6 +1126,26 @@ footer{border-top:1px solid var(--rule);padding:22px 0 42px;color:var(--muted);f
 </dialog>
 
 <script>
+const themeToggle = document.getElementById('theme-toggle');
+function updateThemeLabel() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  themeToggle.title = `Switch to ${next} mode`;
+  themeToggle.setAttribute('aria-label', themeToggle.title);
+}
+updateThemeLabel();
+themeToggle.hidden = false;
+themeToggle.addEventListener('click', () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  updateThemeLabel();
+  try {
+    localStorage.setItem('article-theme', root.dataset.theme);
+  } catch (error) {
+    if (!['SecurityError', 'QuotaExceededError'].includes(error.name)) throw error;
+    console.warn('The article theme will only apply to this page because storage is unavailable.');
+  }
+});
+
 const articleUrl = document.querySelector('link[rel="canonical"]').href;
 const shareBar = document.querySelector('.intro .share-bar');
 document.querySelector('#reflections .fine').before(shareBar.cloneNode(true));
@@ -1196,8 +1254,13 @@ for (const figure of document.querySelectorAll('article figure')) {
     button.focus({ preventScroll: true });
     viewer.querySelector('strong').textContent = label;
     enlarged.alt = (svg.querySelector('desc') || svg.querySelector('title')).textContent;
-    // Keep the SVG's IDs and paint references separate from the inline original.
-    enlarged.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    // The standalone SVG in the viewer cannot inherit the page's theme.
+    const image = svg.cloneNode(true);
+    const colors = svg.querySelectorAll('[class^="chart-"]');
+    image.querySelectorAll('[class^="chart-"]').forEach((element, index) => {
+      element.setAttribute('fill', getComputedStyle(colors[index]).fill);
+    });
+    enlarged.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(image));
     viewer.showModal();
     setDiagramFit(false);
   });
